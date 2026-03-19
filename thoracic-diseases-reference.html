@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胸腔科常見疾病參考手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #21262d;
+    --accent-teal: #00d9c7;
+    --accent-teal-dim: rgba(0, 217, 199, 0.12);
+    --accent-amber: #f5a623;
+    --accent-amber-dim: rgba(245, 166, 35, 0.10);
+    --accent-rose: #e05c6e;
+    --accent-rose-dim: rgba(224, 92, 110, 0.10);
+    --accent-violet: #a78bfa;
+    --accent-violet-dim: rgba(167, 139, 250, 0.10);
+    --accent-sky: #38bdf8;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-muted: #484f58;
+    --tag-bg: rgba(0, 217, 199, 0.08);
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Serif TC', 'IBM Plex Mono', serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 max(24px, calc((100vw - 1100px) / 2));
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-sky));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent-teal); background: var(--accent-teal-dim); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 56px max(24px, calc((100vw - 1100px) / 2)) 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,217,199,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-teal-dim);
+    border: 1px solid rgba(0,217,199,0.2);
+    color: var(--accent-teal);
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--accent-teal); }
+  .hero-meta {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-family: 'IBM Plex Mono', monospace;
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 76px;
+  }
+  .sidebar-title {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .sidebar-links { list-style: none; }
+  .sidebar-links li { margin-bottom: 2px; }
+  .sidebar-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border-left: 2px solid transparent;
+    transition: all 0.18s;
+  }
+  .sidebar-links a:hover {
+    color: var(--text-primary);
+    background: var(--surface2);
+    border-left-color: var(--accent-teal);
+  }
+  .sidebar-links .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .content { flex: 1; min-width: 0; }
+
+  /* ── DISEASE CARD ── */
+  .disease-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .disease-card:hover { border-color: rgba(255,255,255,0.1); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .card-header-text { flex: 1; min-width: 0; }
+  .card-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .card-toggle {
+    color: var(--text-muted);
+    font-size: 18px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .disease-card.open .card-toggle { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    padding: 0;
+  }
+  .disease-card.open .card-body { display: block; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-family: 'IBM Plex Mono', monospace;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.18s;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn.active {
+    color: var(--accent-teal);
+    border-bottom-color: var(--accent-teal);
+  }
+
+  .tab-panel { display: none; padding: 24px 28px; }
+  .tab-panel.active { display: block; }
+
+  /* Content blocks */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .info-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .info-box-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .info-box-value {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-family: 'IBM Plex Mono', monospace;
+    margin: 20px 0 10px;
+  }
+  h3:first-child { margin-top: 0; }
+
+  p { color: var(--text-secondary); font-size: 14px; margin-bottom: 10px; }
+  p strong { color: var(--text-primary); }
+
+  ul, ol {
+    color: var(--text-secondary);
+    font-size: 14px;
+    padding-left: 20px;
+    margin-bottom: 14px;
+  }
+  li { margin-bottom: 5px; }
+  li strong { color: var(--text-primary); }
+
+  /* Mechanism flow */
+  .mech-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .mech-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--text-primary);
+  }
+  .mech-arrow {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  /* Treatment table */
+  .rx-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+  .rx-table th {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .rx-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  .rx-table td:first-child { color: var(--text-primary); font-weight: 600; }
+  .rx-table tr:last-child td { border-bottom: none; }
+  .rx-table tr:hover td { background: var(--surface2); }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+  .tag-teal { color: var(--accent-teal); border-color: rgba(0,217,199,0.25); background: var(--accent-teal-dim); }
+  .tag-amber { color: var(--accent-amber); border-color: rgba(245,166,35,0.25); background: var(--accent-amber-dim); }
+  .tag-rose { color: var(--accent-rose); border-color: rgba(224,92,110,0.25); background: var(--accent-rose-dim); }
+  .tag-violet { color: var(--accent-violet); border-color: rgba(167,139,250,0.25); background: var(--accent-violet-dim); }
+  .tag-sky { color: var(--accent-sky); border-color: rgba(56,189,248,0.25); background: rgba(56,189,248,0.08); }
+
+  /* Alert box */
+  .alert {
+    border-left: 3px solid;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+  }
+  .alert-warning { border-color: var(--accent-amber); background: var(--accent-amber-dim); color: #d4a017; }
+  .alert-critical { border-color: var(--accent-rose); background: var(--accent-rose-dim); color: #e05c6e; }
+  .alert-info { border-color: var(--accent-teal); background: var(--accent-teal-dim); color: var(--accent-teal); }
+
+  /* Reference section */
+  .references {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .references-title {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-list { list-style: none; }
+  .ref-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .ref-num {
+    flex-shrink: 0;
+    width: 22px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding-top: 1px;
+  }
+  .ref-item a {
+    color: var(--accent-teal);
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+  }
+  .ref-item a:hover { text-decoration: underline; }
+
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 20px max(24px, calc((100vw - 1100px) / 2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-left { font-size: 12px; color: var(--text-muted); font-family: 'IBM Plex Mono', monospace; }
+  .footer-right { font-size: 11px; color: var(--text-muted); }
+
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    main { padding: 20px 16px 40px; }
+    .hero { padding: 32px 16px 28px; }
+    header { padding: 0 16px; }
+    nav a { font-size: 11px; padding: 3px 7px; }
+    .card-header { padding: 16px 18px; }
+    .tab-panel { padding: 18px 18px; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .references { padding: 0 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🫁</div>
+      <div>
+        <div class="logo-text">胸腔科疾病手冊</div>
+        <div class="logo-sub">Pulmonology Reference · 2024</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#copd">COPD</a>
+      <a href="#asthma">氣喘</a>
+      <a href="#pneumonia">肺炎</a>
+      <a href="#pe">肺栓塞</a>
+      <a href="#lungcancer">肺癌</a>
+      <a href="#references">參考文獻</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="badge">⚕ Evidence-Based · PubMed-Sourced</div>
+  <h1>胸腔科常見疾病<br><span>診斷・機轉・治療</span></h1>
+  <div class="hero-meta">
+    <span>📋 涵蓋 5 大疾病</span>
+    <span>📚 7 篇核心實證文獻</span>
+    <span>🗓 指引更新至 2023</span>
+  </div>
+</div>
+
+<main>
+  <aside class="sidebar">
+    <div class="sidebar-title">疾病分類</div>
+    <ul class="sidebar-links">
+      <li><a href="#copd"><span class="dot" style="background:#f5a623"></span>COPD</a></li>
+      <li><a href="#asthma"><span class="dot" style="background:#00d9c7"></span>支氣管氣喘</a></li>
+      <li><a href="#pneumonia"><span class="dot" style="background:#38bdf8"></span>社區型肺炎</a></li>
+      <li><a href="#pe"><span class="dot" style="background:#e05c6e"></span>肺動脈栓塞</a></li>
+      <li><a href="#lungcancer"><span class="dot" style="background:#a78bfa"></span>肺癌 (NSCLC)</a></li>
+    </ul>
+  </aside>
+
+  <div class="content">
+
+    <!-- ══ COPD ══ -->
+    <div class="disease-card open" id="copd">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon" style="background: linear-gradient(135deg,#f5a62322,#f5a62344);">🌬️</div>
+        <div class="card-header-text">
+          <div class="card-title">慢性阻塞性肺病 (COPD)</div>
+          <div class="card-subtitle">Chronic Obstructive Pulmonary Disease · ICD-10 J44</div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this, 'copd-overview')">概述</button>
+          <button class="tab-btn" onclick="switchTab(this, 'copd-patho')">病理機轉</button>
+          <button class="tab-btn" onclick="switchTab(this, 'copd-tx')">治療策略</button>
+          <button class="tab-btn" onclick="switchTab(this, 'copd-exac')">急性惡化</button>
+        </div>
+
+        <div id="copd-overview" class="tab-panel active">
+          <div class="info-grid">
+            <div class="info-box"><div class="info-box-label">全球盛行率</div><div class="info-box-value" style="color:var(--accent-amber)">~10%</div></div>
+            <div class="info-box"><div class="info-box-label">主要危險因子</div><div class="info-box-value">吸菸、空汙</div></div>
+            <div class="info-box"><div class="info-box-label">診斷標準</div><div class="info-box-value">FEV₁/FVC &lt; 0.70</div></div>
+            <div class="info-box"><div class="info-box-label">主要評估工具</div><div class="info-box-value">CAT、mMRC、GOLD</div></div>
+          </div>
+          <div class="tags">
+            <span class="tag tag-amber">氣流阻塞不可逆</span>
+            <span class="tag tag-amber">慢性發炎</span>
+            <span class="tag tag-amber">肺氣腫 + 慢性支氣管炎</span>
+          </div>
+          <h3>臨床表現</h3>
+          <ul>
+            <li><strong>慢性咳嗽</strong>（早晨尤甚）、<strong>多痰</strong>（白色或黃色）</li>
+            <li><strong>活動性呼吸困難</strong>：進行性加重，以 mMRC 量表評估</li>
+            <li>晚期出現<strong>桶狀胸</strong>（barrel chest）、三腳架姿勢、呼氣延長</li>
+            <li>叩診呈過清音（hyperresonance），呼吸音減弱</li>
+          </ul>
+          <h3>診斷流程</h3>
+          <ol>
+            <li>病史詢問：吸菸史（pack-years）、職業暴露、症狀特徵</li>
+            <li>肺功能測試（spirometry）：吸入支氣管擴張劑後 FEV₁/FVC &lt; 0.70</li>
+            <li>GOLD 嚴重度分期（GOLD 1–4）+ 症狀/惡化風險分組（A/B/E）</li>
+            <li>胸部 X 光或 CT：排除其他疾病，評估肺氣腫程度</li>
+          </ol>
+        </div>
+
+        <div id="copd-patho" class="tab-panel">
+          <h3>核心病理機轉</h3>
+          <div class="mech-flow">
+            <div class="mech-step">有害刺激<br><small>菸草、PM2.5</small></div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">先天免疫激活<br><small>中性球、巨噬細胞</small></div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">促炎細胞激素<br><small>IL-8、TNF-α、LTB4</small></div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">蛋白酶失衡<br><small>MMP ↑ / TIMP ↓</small></div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">肺氣腫 + 氣道重塑</div>
+          </div>
+          <h3>兩大病理亞型</h3>
+          <table class="rx-table">
+            <tr><th>特徵</th><th>肺氣腫（Pink Puffer）</th><th>慢性支氣管炎（Blue Bloater）</th></tr>
+            <tr><td>主要病灶</td><td>腺泡破壞，肺泡壁喪失</td><td>黏液腺肥大，纖毛功能障礙</td></tr>
+            <tr><td>血氧</td><td>輕度低氧，CO₂ 正常</td><td>明顯低氧血症 + 高碳酸血症</td></tr>
+            <tr><td>體型</td><td>消瘦、粉色</td><td>肥胖、發紺</td></tr>
+          </table>
+          <h3>α1-Antitrypsin 缺乏症</h3>
+          <p>遺傳性蛋白酶抑制劑缺乏，導致<strong>彈性蛋白酶過度活化</strong>，造成早發性、以肺底部為主的肺氣腫。應考慮在年輕、不吸菸的 COPD 患者中篩查。</p>
+        </div>
+
+        <div id="copd-tx" class="tab-panel">
+          <h3>藥物治療階梯（GOLD 2023）</h3>
+          <table class="rx-table">
+            <tr><th>分組</th><th>首選治療</th><th>備選 / 加強</th></tr>
+            <tr><td>Group A</td><td>SABA 或 SAMA（按需使用）</td><td>LABA 或 LAMA（長效）</td></tr>
+            <tr><td>Group B</td><td>LABA + LAMA（雙效支氣管擴張劑）</td><td>三聯療法（若有症狀）</td></tr>
+            <tr><td>Group E（高風險惡化）</td><td>LABA + LAMA 為首選</td><td>若 eosinophil ≥ 300：加 ICS；PDE-4 抑制劑；Azithromycin</td></tr>
+          </table>
+          <h3>主要藥物機轉</h3>
+          <ul>
+            <li><strong>SABA（沙丁胺醇）</strong>：β₂ receptor 激動 → 腺苷環化酶活化 → cAMP ↑ → 氣道平滑肌舒張</li>
+            <li><strong>LAMA（Tiotropium）</strong>：阻斷 M1、M3 毒蕈鹼受體 → 抑制支氣管收縮 + 減少分泌</li>
+            <li><strong>ICS（Fluticasone）</strong>：糖皮質激素受體活化 → NF-κB 抑制 → 炎症介質合成減少</li>
+            <li><strong>Roflumilast（PDE-4 抑制劑）</strong>：cAMP 水解受阻 → 免疫細胞功能抑制 → 減少惡化</li>
+          </ul>
+          <div class="alert alert-info">💡 Macrolide（Azithromycin）長期預防：對仍在吸菸的 ex-smoker COPD 患者，可減少惡化頻率，但需監測 QTc 延長及聽力損害。</div>
+        </div>
+
+        <div id="copd-exac" class="tab-panel">
+          <div class="alert alert-warning">⚠️ COPD 急性惡化（AECOPD）是影響預後最重要的事件，增加住院率、死亡率及醫療費用。</div>
+          <h3>急性惡化定義與誘因</h3>
+          <ul>
+            <li><strong>定義</strong>：呼吸症狀急性惡化，需要額外的治療介入</li>
+            <li><strong>病毒感染</strong>（最常見）：Rhinovirus、Influenza、RSV</li>
+            <li><strong>細菌感染</strong>：H. influenzae、S. pneumoniae、Moraxella</li>
+            <li><strong>環境因素</strong>：PM2.5 升高、過敏原暴露</li>
+          </ul>
+          <h3>急性處置（住院患者）</h3>
+          <table class="rx-table">
+            <tr><th>治療</th><th>藥物 / 方式</th><th>備註</th></tr>
+            <tr><td>短效支氣管擴張劑</td><td>Salbutamol + Ipratropium 霧化</td><td>每 20 分鐘一次（初始）</td></tr>
+            <tr><td>全身性皮質類固醇</td><td>Prednisolone 40mg PO × 5d</td><td>縮短住院天數；避免延長使用</td></tr>
+            <tr><td>抗生素</td><td>Amoxicillin-clavulanate / Azithromycin</td><td>痰液膿性或需機械通氣時使用</td></tr>
+            <tr><td>輔助氧氣</td><td>目標 SpO₂ 88–92%</td><td>避免高濃度氧氣 → CO₂ 滯留</td></tr>
+            <tr><td>NIV（NPPV）</td><td>BiPAP 模式</td><td>pH &lt; 7.35 且 PaCO₂ &gt; 45 mmHg</td></tr>
+          </table>
+          <p style="font-size:12px;color:var(--text-muted)">參考：MacLeod et al., Respirology 2021 [PMID 33893708]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ASTHMA ══ -->
+    <div class="disease-card" id="asthma">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon" style="background: linear-gradient(135deg,#00d9c722,#00d9c744);">🌀</div>
+        <div class="card-header-text">
+          <div class="card-title">支氣管氣喘 (Asthma)</div>
+          <div class="card-subtitle">Bronchial Asthma · ICD-10 J45 · GINA 2022</div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this, 'asthma-overview')">概述</button>
+          <button class="tab-btn" onclick="switchTab(this, 'asthma-patho')">Type 2 炎症機轉</button>
+          <button class="tab-btn" onclick="switchTab(this, 'asthma-tx')">治療策略</button>
+          <button class="tab-btn" onclick="switchTab(this, 'asthma-severe')">急性重度發作</button>
+        </div>
+
+        <div id="asthma-overview" class="tab-panel active">
+          <div class="info-grid">
+            <div class="info-box"><div class="info-box-label">全球盛行率</div><div class="info-box-value" style="color:var(--accent-teal)">~3.4 億</div></div>
+            <div class="info-box"><div class="info-box-label">發病年齡</div><div class="info-box-value">任何年齡</div></div>
+            <div class="info-box"><div class="info-box-label">診斷標準</div><div class="info-box-value">可逆性氣流阻塞</div></div>
+            <div class="info-box"><div class="info-box-label">分類工具</div><div class="info-box-value">GINA Step 1–5</div></div>
+          </div>
+          <div class="tags">
+            <span class="tag tag-teal">可逆性氣流阻塞</span>
+            <span class="tag tag-teal">氣道過度反應</span>
+            <span class="tag tag-teal">慢性炎症</span>
+          </div>
+          <h3>主要症狀（可變性）</h3>
+          <ul>
+            <li><strong>喘鳴（Wheezing）</strong>：以呼氣為主的高調連續性音</li>
+            <li><strong>呼吸困難</strong>、<strong>胸悶</strong>：夜間及清晨惡化</li>
+            <li><strong>乾咳</strong>：咳嗽變異型氣喘的唯一症狀</li>
+          </ul>
+          <h3>確診方法</h3>
+          <ol>
+            <li>支氣管擴張劑可逆性試驗：FEV₁ 改善 ≥ 12% 且 ≥ 200 mL</li>
+            <li>支氣管激發試驗：PC20 ≤ 8 mg/mL（Methacholine）</li>
+            <li>Peak Flow 日差異 &gt; 10%，連續 14 天</li>
+            <li>FeNO（呼出一氧化氮）&gt; 25 ppb 提示 Type 2 炎症</li>
+          </ol>
+        </div>
+
+        <div id="asthma-patho" class="tab-panel">
+          <h3>Type 2 炎症主導機轉</h3>
+          <div class="mech-flow">
+            <div class="mech-step">過敏原 / 污染物 / 病毒</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">ILC2 + Th2 細胞活化</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">IL-4 / IL-5 / IL-13 釋放</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">B 細胞分化 → IgE 生成</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">肥大細胞脫顆粒<br>嗜酸球組織浸潤</div>
+          </div>
+          <h3>三大 Type 2 細胞激素作用</h3>
+          <table class="rx-table">
+            <tr><th>細胞激素</th><th>主要效應</th><th>治療靶點</th></tr>
+            <tr><td>IL-4</td><td>B細胞類別轉換（IgE）、Th2 分化、黏液分泌</td><td>Dupilumab（IL-4Rα）</td></tr>
+            <tr><td>IL-5</td><td>嗜酸球分化、成熟、組織存活</td><td>Mepolizumab、Benralizumab</td></tr>
+            <tr><td>IL-13</td><td>杯狀細胞增生、氣道過度反應、黏液栓</td><td>Dupilumab、Tralokinumab</td></tr>
+          </table>
+          <h3>氣道重塑（Airway Remodeling）</h3>
+          <p>長期未控制的炎症導致：<strong>平滑肌肥大</strong>、<strong>上皮下纖維化</strong>（TGF-β 驅動）、<strong>血管新生</strong>（VEGF）、黏液腺增生 → 氣道阻塞趨於不可逆。</p>
+        </div>
+
+        <div id="asthma-tx" class="tab-panel">
+          <h3>GINA 2022 治療階梯</h3>
+          <table class="rx-table">
+            <tr><th>Step</th><th>控制器</th><th>緩解藥</th></tr>
+            <tr><td>Step 1–2（輕度）</td><td>低劑量 ICS（或按需 ICS-formoterol）</td><td>SABA 按需 / ICS-formoterol 按需</td></tr>
+            <tr><td>Step 3（中度）</td><td>低劑量 ICS + LABA</td><td>ICS-formoterol 按需（MART）</td></tr>
+            <tr><td>Step 4（重度）</td><td>中高劑量 ICS + LABA</td><td>MART 模式</td></tr>
+            <tr><td>Step 5（嚴重）</td><td>Step 4 + 生物製劑</td><td>依情況加 OCS（盡量避免）</td></tr>
+          </table>
+          <div class="alert alert-info">📌 GINA 2022 建議：<strong>輕度氣喘成人</strong>不再單獨使用 SABA 作為緩解藥，應改為「按需 ICS-formoterol」以降低重度惡化風險。</div>
+          <h3>生物製劑（Biologics）—嚴重氣喘精準治療</h3>
+          <table class="rx-table">
+            <tr><th>藥物</th><th>靶點</th><th>適應症</th></tr>
+            <tr><td>Omalizumab</td><td>抗 IgE</td><td>過敏性氣喘、IgE 升高</td></tr>
+            <tr><td>Mepolizumab</td><td>抗 IL-5</td><td>嗜酸球性氣喘（eos ≥ 300/μL）</td></tr>
+            <tr><td>Benralizumab</td><td>抗 IL-5Rα</td><td>嗜酸球性氣喘（快速嗜酸球清除）</td></tr>
+            <tr><td>Dupilumab</td><td>抗 IL-4Rα（抑制 IL-4/IL-13）</td><td>Type 2 炎症，可同治 AD、CRS</td></tr>
+            <tr><td>Tezepelumab</td><td>抗 TSLP</td><td>廣效（包含非 T2）嚴重氣喘</td></tr>
+          </table>
+        </div>
+
+        <div id="asthma-severe" class="tab-panel">
+          <div class="alert alert-critical">🚨 急性重度氣喘（Status Asthmaticus）：進行性過度充氣 → 動態性過度充氣 → PEEPi 升高 → 血行動力學崩潰</div>
+          <h3>重症評估：危及生命徵象</h3>
+          <ul>
+            <li>無法完整說話、端坐呼吸、輔助肌使用明顯</li>
+            <li>SpO₂ &lt; 92%、PEFR &lt; 33% 預測值</li>
+            <li>寂靜胸（silent chest）、心跳異常緩慢 → 即將呼吸衰竭</li>
+          </ul>
+          <h3>急診處置流程</h3>
+          <table class="rx-table">
+            <tr><th>優先序</th><th>介入</th><th>劑量 / 說明</th></tr>
+            <tr><td>立即</td><td>SABA 霧化吸入</td><td>Salbutamol 2.5–5mg，每 20 分鐘重複</td></tr>
+            <tr><td>立即</td><td>控制氧氣供給</td><td>目標 SpO₂ 93–95%</td></tr>
+            <tr><td>早期</td><td>全身性皮質類固醇</td><td>Hydrocortisone 100mg IV 或 Prednisolone 40–50mg PO</td></tr>
+            <tr><td>早期</td><td>Ipratropium 霧化</td><td>加入 SABA 合用以增強療效</td></tr>
+            <tr><td>難治性</td><td>IV Magnesium Sulfate</td><td>2g IV over 20 min（平滑肌舒張）</td></tr>
+            <tr><td>危急</td><td>NIV / 氣管插管</td><td>選用低 RR、長呼氣比以防 air trapping</td></tr>
+          </table>
+          <p style="font-size:12px;color:var(--text-muted)">參考：Bosi et al., Minerva Med 2021 [PMID 33634676]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PNEUMONIA ══ -->
+    <div class="disease-card" id="pneumonia">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon" style="background: linear-gradient(135deg,#38bdf822,#38bdf844);">🦠</div>
+        <div class="card-header-text">
+          <div class="card-title">社區型肺炎 (CAP)</div>
+          <div class="card-subtitle">Community-Acquired Pneumonia · ICD-10 J18 · ATS/IDSA 2019</div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this, 'cap-overview')">概述</button>
+          <button class="tab-btn" onclick="switchTab(this, 'cap-patho')">病理機轉</button>
+          <button class="tab-btn" onclick="switchTab(this, 'cap-tx')">抗生素治療</button>
+        </div>
+
+        <div id="cap-overview" class="tab-panel active">
+          <div class="info-grid">
+            <div class="info-box"><div class="info-box-label">最常見病原</div><div class="info-box-value" style="color:var(--accent-sky)">S. pneumoniae</div></div>
+            <div class="info-box"><div class="info-box-label">嚴重度評估</div><div class="info-box-value">PSI / CURB-65</div></div>
+            <div class="info-box"><div class="info-box-label">住院適應症</div><div class="info-box-value">CURB-65 ≥ 2</div></div>
+            <div class="info-box"><div class="info-box-label">ICU 適應症</div><div class="info-box-value">主要 + 次要標準</div></div>
+          </div>
+          <h3>常見病原體</h3>
+          <ul>
+            <li><strong>典型菌</strong>：Streptococcus pneumoniae（最常見）、Haemophilus influenzae、Moraxella catarrhalis</li>
+            <li><strong>非典型菌</strong>：Mycoplasma pneumoniae（尤其年輕人）、Chlamydophila pneumoniae、Legionella pneumophila</li>
+            <li><strong>病毒</strong>：Influenza A/B、SARS-CoV-2、RSV</li>
+          </ul>
+          <h3>CURB-65 評分</h3>
+          <table class="rx-table">
+            <tr><th>項目</th><th>標準</th><th>分數</th></tr>
+            <tr><td>C – Confusion</td><td>意識狀態改變</td><td>+1</td></tr>
+            <tr><td>U – Urea</td><td>BUN &gt; 19 mg/dL</td><td>+1</td></tr>
+            <tr><td>R – Respiratory Rate</td><td>呼吸速率 ≥ 30/min</td><td>+1</td></tr>
+            <tr><td>B – Blood Pressure</td><td>SBP &lt; 90 或 DBP ≤ 60 mmHg</td><td>+1</td></tr>
+            <tr><td>65 – Age</td><td>年齡 ≥ 65 歲</td><td>+1</td></tr>
+          </table>
+          <p>評分 0–1：門診治療；2：考慮住院；≥ 3：住院（考慮 ICU）</p>
+        </div>
+
+        <div id="cap-patho" class="tab-panel">
+          <h3>感染路徑與肺部防禦機制</h3>
+          <ul>
+            <li><strong>微吸入（Microaspiration）</strong>：最常見路徑，口咽定植菌進入下呼吸道</li>
+            <li><strong>吸入感染性微粒</strong>：Legionella（水霧傳播）、結核菌（飛沫核）</li>
+            <li><strong>血行播散</strong>：菌血症後 → 肺部感染</li>
+          </ul>
+          <h3>肺部炎症反應階段</h3>
+          <div class="mech-flow">
+            <div class="mech-step">病原體入侵<br>肺泡 / 支氣管</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">TLR 識別 PAMP<br>→ NF-κB 活化</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">IL-6、IL-8、TNF-α<br>大量釋放</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">中性球大量浸潤<br>肺泡滲出液形成</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">實變（Consolidation）<br>氣體交換障礙</div>
+          </div>
+          <h3>嚴重 CAP → ARDS 機轉</h3>
+          <p>肺泡巨噬細胞失調 → 細胞激素風暴 → 微血管通透性增加 → 非心因性肺水腫 → 嚴重低氧血症（P/F ratio &lt; 300）。</p>
+        </div>
+
+        <div id="cap-tx" class="tab-panel">
+          <h3>ATS/IDSA 2019 抗生素指引</h3>
+          <table class="rx-table">
+            <tr><th>治療場所</th><th>無合併症</th><th>有合併症 / 危險因子</th></tr>
+            <tr><td>門診輕度</td><td>Amoxicillin 500mg TID × 5d<br>或 Doxycycline 100mg BID</td><td>Azithromycin 500mg × 5d（非典型菌）</td></tr>
+            <tr><td>住院非 ICU</td><td>β-lactam + Macrolide<br>（Amoxicillin-clavulanate + Azithromycin）</td><td>或 Respiratory fluoroquinolone 單藥（Levofloxacin）</td></tr>
+            <tr><td>ICU 重症</td><td>β-lactam + Azithromycin<br>或 β-lactam + Fluoroquinolone</td><td>疑 Pseudomonas：加 Antipseudomonal β-lactam</td></tr>
+          </table>
+          <div class="alert alert-warning">⚠️ Legionella 肺炎（尿液抗原陽性）：首選 Fluoroquinolone 或 Azithromycin，避免使用 β-lactam 單藥治療。</div>
+          <h3>輔助治療</h3>
+          <ul>
+            <li><strong>皮質類固醇</strong>：重症 CAP（需 vasopressor）可考慮低劑量 Hydrocortisone，但一般 CAP 不常規使用</li>
+            <li><strong>氧氣補充</strong>：維持 SpO₂ ≥ 92%；嚴重低氧可考慮 HFNC</li>
+            <li><strong>療程</strong>：一般 5 天（輕度）至 7 天（重度）；非典型菌至少 5 天</li>
+          </ul>
+          <p style="font-size:12px;color:var(--text-muted)">參考：Metlay et al., Am J Respir Crit Care Med 2019 [PMID 31573350]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PE ══ -->
+    <div class="disease-card" id="pe">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon" style="background: linear-gradient(135deg,#e05c6e22,#e05c6e44);">🩸</div>
+        <div class="card-header-text">
+          <div class="card-title">肺動脈栓塞 (PE)</div>
+          <div class="card-subtitle">Pulmonary Embolism · ICD-10 I26 · ESC 2019 Guidelines</div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this, 'pe-overview')">概述</button>
+          <button class="tab-btn" onclick="switchTab(this, 'pe-patho')">病理機轉</button>
+          <button class="tab-btn" onclick="switchTab(this, 'pe-tx')">治療</button>
+        </div>
+
+        <div id="pe-overview" class="tab-panel active">
+          <div class="info-grid">
+            <div class="info-box"><div class="info-box-label">年發生率</div><div class="info-box-value" style="color:var(--accent-rose)">39–115/10萬</div></div>
+            <div class="info-box"><div class="info-box-label">高危死亡率</div><div class="info-box-value" style="color:var(--accent-rose)">&gt; 15%</div></div>
+            <div class="info-box"><div class="info-box-label">確診工具</div><div class="info-box-value">CTPA（首選）</div></div>
+            <div class="info-box"><div class="info-box-label">危險評分</div><div class="info-box-value">Wells / PERC / YEARS</div></div>
+          </div>
+          <div class="tags">
+            <span class="tag tag-rose">右心室衰竭</span>
+            <span class="tag tag-rose">血行動力學不穩</span>
+            <span class="tag tag-rose">VTE 一環</span>
+          </div>
+          <h3>危險因子（Virchow 三角）</h3>
+          <ul>
+            <li><strong>血液停滯</strong>：長期臥床、長途旅行、心房顫動</li>
+            <li><strong>血管內皮損傷</strong>：手術（尤其骨科）、外傷、導管置放</li>
+            <li><strong>高凝狀態</strong>：惡性腫瘤、口服避孕藥、Factor V Leiden 突變、抗磷脂抗體症</li>
+          </ul>
+          <h3>診斷流程（ESC 2019）</h3>
+          <ol>
+            <li>臨床前機率評估（Wells 評分 / Geneva 評分）</li>
+            <li>低至中度：D-Dimer 檢測（高靈敏度但低特異性）；YEARS 演算法可有效降低 CTPA 使用</li>
+            <li>高度懷疑 / D-Dimer 陽性：CT 肺動脈攝影（CTPA）</li>
+            <li>血行動力學不穩（休克）：床邊心臟超音波（右心室擴大 / 室間隔偏移）</li>
+          </ol>
+        </div>
+
+        <div id="pe-patho" class="tab-panel">
+          <h3>血栓形成至右心衰竭機轉</h3>
+          <div class="mech-flow">
+            <div class="mech-step">深靜脈血栓<br>（DVT）</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">血栓脫落<br>→ 肺動脈栓塞</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">肺血管阻力<br>急速上升</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">右心室後負荷<br>↑↑（急性肺心症）</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">室間隔左偏<br>→ 左心輸出 ↓ → 休克</div>
+          </div>
+          <h3>生理效應</h3>
+          <ul>
+            <li><strong>死腔通氣增加</strong>（V/Q 比失衡）→ 低氧血症</li>
+            <li><strong>缺氧性肺血管收縮</strong>（HPV）→ 進一步升高肺動脈壓</li>
+            <li><strong>神經體液機制</strong>：Serotonin、TXA₂、血管內皮素釋放 → 血管痙攣</li>
+            <li>大面積栓塞 → 右心室缺血（RV ischemia）→ troponin 升高</li>
+          </ul>
+        </div>
+
+        <div id="pe-tx" class="tab-panel">
+          <h3>依危險分層選擇治療策略</h3>
+          <table class="rx-table">
+            <tr><th>危險分層</th><th>定義</th><th>首選治療</th></tr>
+            <tr><td>高危（High-risk）</td><td>血行動力學不穩（休克 / 低血壓）</td><td>全身性靜脈溶栓（Alteplase）+ 抗凝</td></tr>
+            <tr><td>中高危（Intermediate-high）</td><td>RV 功能不全 + Troponin 升高</td><td>抗凝治療 + 密切監測；惡化時考慮溶栓</td></tr>
+            <tr><td>中低危（Intermediate-low）</td><td>影像或生化異常但血壓正常</td><td>抗凝治療（LMWH / NOAC）</td></tr>
+            <tr><td>低危（Low-risk）</td><td>sPESI = 0，血行動力學穩定</td><td>考慮門診抗凝（NOAC 優先）</td></tr>
+          </table>
+          <h3>抗凝治療選擇</h3>
+          <ul>
+            <li><strong>NOAC（首選）</strong>：Rivaroxaban（15mg BID × 3 週 → 20mg QD）或 Apixaban；出血風險低於 VKA，OR 0.84–1.09（非劣於 VKA）</li>
+            <li><strong>LMWH</strong>：Enoxaparin 1mg/kg Q12h；腫瘤患者首選</li>
+            <li><strong>UFH 靜脈注射</strong>：大面積 PE、腎衰竭、需要急速逆轉時</li>
+          </ul>
+          <div class="alert alert-critical">🚨 高危 PE 溶栓：Alteplase 100mg IV over 2h；可顯著降低死亡率（OR 0.53, NNT 59），但大出血風險增加。溶栓禁忌時考慮外科取栓或介入性導管取栓。</div>
+          <h3>療程決定</h3>
+          <ul>
+            <li>可逆誘因（術後、骨折）：3 個月</li>
+            <li>不可逆誘因或自發性 PE：6–12 個月至長期</li>
+            <li>惡性腫瘤相關：長期抗凝（可使用 DOAC 或 LMWH）</li>
+          </ul>
+          <p style="font-size:12px;color:var(--text-muted)">參考：Konstantinides et al., Eur Heart J 2020 [PMID 31504429]；Kulka et al., Dtsch Arztebl Int 2021 [PMID 34857082]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ LUNG CANCER ══ -->
+    <div class="disease-card" id="lungcancer">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-icon" style="background: linear-gradient(135deg,#a78bfa22,#a78bfa44);">🧬</div>
+        <div class="card-header-text">
+          <div class="card-title">非小細胞肺癌 (NSCLC)</div>
+          <div class="card-subtitle">Non-Small Cell Lung Cancer · ICD-10 C34 · 標靶 / 免疫治療時代</div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(this, 'lc-overview')">概述</button>
+          <button class="tab-btn" onclick="switchTab(this, 'lc-patho')">致癌機轉</button>
+          <button class="tab-btn" onclick="switchTab(this, 'lc-tx')">治療策略</button>
+        </div>
+
+        <div id="lc-overview" class="tab-panel active">
+          <div class="info-grid">
+            <div class="info-box"><div class="info-box-label">肺癌佔比</div><div class="info-box-value" style="color:var(--accent-violet)">~85% NSCLC</div></div>
+            <div class="info-box"><div class="info-box-label">5年存活率（晚期）</div><div class="info-box-value" style="color:var(--accent-rose)">&lt; 20%</div></div>
+            <div class="info-box"><div class="info-box-label">主要危險因子</div><div class="info-box-value">吸菸（85%）</div></div>
+            <div class="info-box"><div class="info-box-label">主要病理亞型</div><div class="info-box-value">腺癌 > 鱗癌</div></div>
+          </div>
+          <h3>NSCLC 主要病理亞型</h3>
+          <table class="rx-table">
+            <tr><th>亞型</th><th>好發位置</th><th>主要分子標記</th></tr>
+            <tr><td>腺癌（Adenocarcinoma）</td><td>肺周邊</td><td>EGFR、ALK、ROS1、KRAS G12C、PD-L1</td></tr>
+            <tr><td>鱗狀細胞癌（Squamous）</td><td>中央氣道</td><td>FGFR1、PDGFRA（靶點較少）</td></tr>
+            <tr><td>大細胞癌（Large cell）</td><td>任何位置</td><td>分子多樣，依 NGS 結果</td></tr>
+          </table>
+          <h3>分期診斷</h3>
+          <ol>
+            <li>CT 胸腹骨盆（含增顯影劑）</li>
+            <li>支氣管鏡（中央型）或 CT 導引切片（周邊型）</li>
+            <li>PET-CT：系統性分期（淋巴節、遠端轉移）</li>
+            <li>基因分型（NGS）：EGFR、ALK、ROS1、BRAF、MET、RET、NTRK、KRAS；PD-L1 TPS</li>
+          </ol>
+        </div>
+
+        <div id="lc-patho" class="tab-panel">
+          <h3>致癌基因驅動機轉</h3>
+          <div class="mech-flow">
+            <div class="mech-step">致癌物暴露<br>（亞硝胺、PAH）</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">DNA 損傷<br>修復機制失效</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">驅動基因突變<br>EGFR / ALK / KRAS</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">RTK / RAS / PI3K<br>訊號持續活化</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-step">細胞增殖 ↑<br>凋亡 ↓ → 癌化</div>
+          </div>
+          <h3>EGFR 突變詳解（台灣患者高頻）</h3>
+          <ul>
+            <li><strong>Exon 19 del</strong>（最常見，~45%）和 <strong>Exon 21 L858R</strong>（~40%）：對第一、二代 TKI 敏感</li>
+            <li><strong>Exon 20 T790M</strong>（繼發耐藥）：對 Osimertinib（第三代 TKI）敏感</li>
+            <li><strong>Exon 20 insertion</strong>：對 Amivantamab + Lazertinib 有效</li>
+          </ul>
+          <h3>免疫逃脫機轉（PD-1/PD-L1 軸）</h3>
+          <p>腫瘤細胞高表現 <strong>PD-L1</strong> → 結合 T 細胞上 PD-1 → T 細胞耗竭（exhaustion）→ 免疫監控失敗。Pembrolizumab 等 PD-1 抑制劑可恢復 T 細胞殺傷活性。</p>
+        </div>
+
+        <div id="lc-tx" class="tab-panel">
+          <h3>依分期與分子標記選擇治療</h3>
+          <table class="rx-table">
+            <tr><th>情境</th><th>治療</th><th>代表藥物</th></tr>
+            <tr><td>早期（Stage I–II）</td><td>手術（肺葉切除）± 輔助化療 / 靶向</td><td>術後 EGFR 突變：Osimertinib 3年</td></tr>
+            <tr><td>局部晚期（Stage III）</td><td>同步化放療 + 免疫維持</td><td>Durvalumab × 12 個月（PD-L1 ≥ 1%）</td></tr>
+            <tr><td>晚期 EGFR 突變</td><td>第一線 EGFR TKI</td><td>Osimertinib（優先），或 Gefitinib/Erlotinib</td></tr>
+            <tr><td>晚期 ALK 重排</td><td>ALK 抑制劑</td><td>Alectinib、Brigatinib、Lorlatinib</td></tr>
+            <tr><td>晚期 PD-L1 ≥ 50%（無驅動基因）</td><td>免疫單藥</td><td>Pembrolizumab</td></tr>
+            <tr><td>晚期 PD-L1 &lt; 50%（無驅動基因）</td><td>化療 + 免疫聯合</td><td>Carboplatin/Pemetrexed + Pembrolizumab</td></tr>
+            <tr><td>KRAS G12C 突變</td><td>靶向治療</td><td>Sotorasib、Adagrasib</td></tr>
+          </table>
+          <div class="alert alert-info">🧬 台灣 NSCLC 腺癌患者 EGFR 突變率高達 50–60%（尤其不吸菸女性），基因分型是精準治療的關鍵第一步。</div>
+          <h3>主要藥物作用機轉</h3>
+          <ul>
+            <li><strong>EGFR TKI（Osimertinib）</strong>：不可逆結合 EGFR ATP 結合位點 → RAS/MAPK、PI3K/AKT 訊號 ↓ → 細胞週期停頓</li>
+            <li><strong>ALK 抑制劑（Alectinib）</strong>：抑制 ALK 融合蛋白酪胺酸激酶 → JAK-STAT、MAPK 訊號阻斷 → 抗腫瘤</li>
+            <li><strong>PD-1 抑制劑（Pembrolizumab）</strong>：IgG4 單株抗體阻斷 PD-1/PD-L1 交互作用 → 恢復 CD8⁺ T 細胞細胞毒性</li>
+          </ul>
+          <p style="font-size:12px;color:var(--text-muted)">參考：Alduais et al., Medicine (Baltimore) 2023 [PMID 36827002]</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ══ REFERENCES ══ -->
+<div class="references" id="references">
+  <div class="references-title">📚 參考文獻（Evidence-Based Sources · PubMed）</div>
+  <ol class="ref-list">
+    <li class="ref-item">
+      <span class="ref-num">[1]</span>
+      <div>MacLeod M, Papi A, Contoli M, et al. Chronic obstructive pulmonary disease exacerbation fundamentals: Diagnosis, treatment, prevention and disease impact. <em>Respirology.</em> 2021;26(6):532–551. PMID: 33893708 · <a href="https://doi.org/10.1111/resp.14041" target="_blank">doi:10.1111/resp.14041</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[2]</span>
+      <div>Porsbjerg C, Melén E, Lehtimäki L, Shaw D. Asthma. <em>Lancet.</em> 2023;401(10379):858–873. PMID: 36682372 · <a href="https://doi.org/10.1016/S0140-6736(22)02125-0" target="_blank">doi:10.1016/S0140-6736(22)02125-0</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[3]</span>
+      <div>Maspero J, Adir Y, Al-Ahmad M, et al. Type 2 inflammation in asthma and other airway diseases. <em>ERJ Open Res.</em> 2022;8(3). PMID: 35923421 · <a href="https://doi.org/10.1183/23120541.00576-2021" target="_blank">doi:10.1183/23120541.00576-2021</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[4]</span>
+      <div>Levy ML, Bacharier LB, Bateman E, et al. Key recommendations for primary care from the 2022 Global Initiative for Asthma (GINA) update. <em>NPJ Prim Care Respir Med.</em> 2023;33(1):7. PMID: 36754956 · <a href="https://doi.org/10.1038/s41533-023-00330-1" target="_blank">doi:10.1038/s41533-023-00330-1</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[5]</span>
+      <div>Bosi A, Tonelli R, Castaniere I, Clini E, Beghè B. Acute severe asthma: management and treatment. <em>Minerva Med.</em> 2021;112(5):605–614. PMID: 33634676 · <a href="https://doi.org/10.23736/S0026-4806.21.07372-9" target="_blank">doi:10.23736/S0026-4806.21.07372-9</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[6]</span>
+      <div>Metlay JP, Waterer GW, Long AC, et al. Diagnosis and Treatment of Adults with Community-acquired Pneumonia. An Official Clinical Practice Guideline of the American Thoracic Society and Infectious Diseases Society of America. <em>Am J Respir Crit Care Med.</em> 2019;200(7):e45–e67. PMID: 31573350 · <a href="https://doi.org/10.1164/rccm.201908-1581ST" target="_blank">doi:10.1164/rccm.201908-1581ST</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[7]</span>
+      <div>Konstantinides SV, Meyer G, Becattini C, et al. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism. <em>Eur Heart J.</em> 2020;41(4):543–603. PMID: 31504429 · <a href="https://doi.org/10.1093/eurheartj/ehz405" target="_blank">doi:10.1093/eurheartj/ehz405</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[8]</span>
+      <div>Kulka HC, Zeller A, Fornaro J, et al. Acute Pulmonary Embolism—Its Diagnosis and Treatment From a Multidisciplinary Viewpoint. <em>Dtsch Arztebl Int.</em> 2021;118(37):618–628. PMID: 34857082 · <a href="https://doi.org/10.3238/arztebl.m2021.0226" target="_blank">doi:10.3238/arztebl.m2021.0226</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[9]</span>
+      <div>Alduais Y, Zhang H, Fan F, Chen J, Chen B. Non-small cell lung cancer (NSCLC): A review of risk factors, diagnosis, and treatment. <em>Medicine (Baltimore).</em> 2023;102(8):e32899. PMID: 36827002 · <a href="https://doi.org/10.1097/MD.0000000000032899" target="_blank">doi:10.1097/MD.0000000000032899</a></div>
+    </li>
+  </ol>
+</div>
+
+<footer>
+  <div class="footer-left">⚕ 胸腔科疾病參考手冊 · Based on PubMed Evidence · 2024</div>
+  <div class="footer-right">資料僅供臨床教育參考，實際診療請依最新指引及個別病情判斷</div>
+</footer>
+
+<script>
+  function toggleCard(headerEl) {
+    const card = headerEl.closest('.disease-card');
+    card.classList.toggle('open');
+  }
+
+  function switchTab(btnEl, panelId) {
+    const card = btnEl.closest('.disease-card');
+    card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btnEl.classList.add('active');
+    card.querySelector('#' + panelId).classList.add('active');
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      // Open card if collapsed
+      const card = target.classList.contains('disease-card') ? target : null;
+      if (card && !card.classList.contains('open')) card.classList.add('open');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>

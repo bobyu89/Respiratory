@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDI 吸入藥物分類參考手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface2: #f5f2ee;
+  --border: #e8e3dc;
+  --border2: #d6cfc5;
+
+  /* Drug class colors */
+  --saba-hue: 24;
+  --laba-hue: 200;
+  --sama-hue: 145;
+  --lama-hue: 270;
+  --ics-hue: 340;
+  --pde-hue: 50;
+  --combo-hue: 175;
+
+  --text: #1a1612;
+  --text2: #5c5248;
+  --text3: #9c9088;
+  --accent: #c4601a;
+
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--text);
+  padding: 0 max(24px, calc((100vw - 1200px)/2));
+  position: sticky; top: 0; z-index: 200;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 58px; gap: 16px;
+}
+.logo-area { display: flex; align-items: center; gap: 12px; }
+.logo-pill {
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+.logo-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.header-nav { display: flex; gap: 2px; }
+.header-nav a {
+  color: rgba(255,255,255,0.55);
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  text-decoration: none;
+  padding: 5px 9px;
+  border-radius: 5px;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.header-nav a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--text);
+  color: #fff;
+  padding: 52px max(24px, calc((100vw - 1200px)/2)) 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: 'MDI';
+  position: absolute;
+  right: max(24px, calc((100vw - 1200px)/2));
+  top: 50%; transform: translateY(-50%);
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(100px, 15vw, 180px);
+  color: rgba(255,255,255,0.04);
+  pointer-events: none;
+  line-height: 1;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.hero-desc {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+.hero-stats {
+  display: flex; flex-wrap: wrap; gap: 20px;
+}
+.hero-stat {
+  display: flex; align-items: baseline; gap: 6px;
+}
+.hero-stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: var(--accent);
+}
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ─── FILTER BAR ─── */
+.filter-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 max(24px, calc((100vw - 1200px)/2));
+  position: sticky; top: 58px; z-index: 100;
+  overflow-x: auto; scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-inner {
+  display: flex; align-items: center; gap: 0;
+  height: 46px;
+}
+.filter-btn {
+  border: none; background: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text3);
+  padding: 4px 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  height: 100%;
+  transition: color 0.18s, border-color 0.18s;
+}
+.filter-btn:hover { color: var(--text); }
+.filter-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+.filter-sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
+
+/* ─── MAIN LAYOUT ─── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+/* ─── SECTION INTRO ─── */
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 24px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap; gap: 10px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+}
+.section-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+}
+
+/* ─── DRUG GRID ─── */
+.drug-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+  margin-bottom: 48px;
+}
+.drug-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow 0.22s, transform 0.22s;
+  cursor: pointer;
+}
+.drug-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.drug-card.expanded { box-shadow: var(--shadow-lg); }
+
+.card-top {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.class-badge {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.2;
+}
+.card-title-area { flex: 1; min-width: 0; }
+.drug-class-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.drug-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.drug-abbr {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+}
+.toggle-icon {
+  font-size: 18px;
+  color: var(--text3);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+.drug-card.expanded .toggle-icon { transform: rotate(180deg); }
+
+.card-summary {
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.summary-item { text-align: center; }
+.summary-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 2px;
+}
+.summary-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-detail {
+  display: none;
+  padding: 18px 20px 20px;
+}
+.drug-card.expanded .card-detail { display: block; }
+
+.detail-section { margin-bottom: 16px; }
+.detail-section:last-child { margin-bottom: 0; }
+.detail-heading {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.detail-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.mech-steps {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin-bottom: 10px;
+}
+.mech-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.3;
+  text-align: center;
+}
+.mech-arrow { color: var(--text3); font-size: 14px; }
+
+.drugs-list {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.drug-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+
+.indication-list { list-style: none; }
+.indication-list li {
+  padding: 4px 0;
+  color: var(--text2);
+  font-size: 13px;
+  border-bottom: 1px dashed var(--border);
+  display: flex; align-items: baseline; gap: 8px;
+}
+.indication-list li:last-child { border: none; }
+.indication-list li::before { content: '→'; color: var(--text3); font-family: 'DM Mono', monospace; flex-shrink: 0; }
+
+.ae-list { list-style: none; }
+.ae-list li {
+  font-size: 13px;
+  color: var(--text2);
+  padding: 2px 0;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.ae-list li::before { content: '•'; color: var(--accent); flex-shrink: 0; }
+
+.onset-bar-wrap { margin: 8px 0; }
+.onset-label-row { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text3); margin-bottom: 4px; }
+.onset-bar { height: 6px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.onset-fill { height: 100%; border-radius: 10px; transition: width 0.6s ease; }
+
+/* ─── COMPARISON TABLE ─── */
+.compare-section { margin-bottom: 48px; }
+.compare-table-wrap { overflow-x: auto; }
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  min-width: 700px;
+  font-size: 13px;
+}
+.compare-table th {
+  background: var(--text);
+  color: rgba(255,255,255,0.85);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+.compare-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+}
+.compare-table tr:hover td { background: var(--surface2); }
+.compare-table .row-label {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.compare-table .class-cell { white-space: nowrap; }
+
+/* ─── RECEPTOR DIAGRAM ─── */
+.receptor-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow);
+}
+.receptor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.receptor-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.receptor-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.receptor-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.receptor-desc { font-size: 13px; color: var(--text2); }
+
+/* ─── REFERENCES ─── */
+.ref-section {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px 64px;
+}
+.ref-header {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.ref-list { list-style: none; }
+.ref-item {
+  display: flex; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.ref-num {
+  flex-shrink: 0;
+  width: 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  padding-top: 1px;
+}
+.ref-item a {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+.ref-item a:hover { text-decoration: underline; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.4);
+  padding: 20px max(24px, calc((100vw - 1200px)/2));
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+footer span:first-child { color: rgba(255,255,255,0.65); }
+
+/* ─── UTILITY ─── */
+.hidden-section { display: none; }
+.visible-section { display: block; }
+
+@media (max-width: 720px) {
+  .hero::before { display: none; }
+  .drug-grid { grid-template-columns: 1fr; }
+  .card-summary { grid-template-columns: repeat(3, 1fr); }
+  .header-nav { display: none; }
+  .receptor-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <span class="logo-pill">MDI Rx</span>
+      <span class="logo-title">吸入藥物分類參考手冊</span>
+    </div>
+    <nav class="header-nav">
+      <a href="#bronchodilators">支氣管擴張劑</a>
+      <a href="#ics">吸入類固醇</a>
+      <a href="#combination">複合製劑</a>
+      <a href="#pde4">PDE-4 抑制劑</a>
+      <a href="#compare">比較表</a>
+      <a href="#receptor">受體圖解</a>
+      <a href="#references">參考文獻</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Metered-Dose Inhaler · Evidence-Based Reference</div>
+  <h1>MDI 吸入藥物<br>系統分類 · 機轉 · 臨床應用</h1>
+  <p class="hero-desc">涵蓋 SABA、LABA、SAMA、LAMA、ICS、複合製劑（雙效 / 三聯）及 PDE-4 抑制劑，依受體機轉與臨床適應症整合比較。</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-num">7</span><span class="hero-stat-label">藥物大類</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">20+</span><span class="hero-stat-label">代表藥物</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">PubMed 文獻</span></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-btn active" onclick="filterCards('all', this)">全部顯示</button>
+    <div class="filter-sep"></div>
+    <button class="filter-btn" onclick="filterCards('saba', this)">SABA</button>
+    <button class="filter-btn" onclick="filterCards('laba', this)">LABA</button>
+    <button class="filter-btn" onclick="filterCards('sama', this)">SAMA</button>
+    <button class="filter-btn" onclick="filterCards('lama', this)">LAMA</button>
+    <button class="filter-btn" onclick="filterCards('ics', this)">ICS</button>
+    <button class="filter-btn" onclick="filterCards('combo', this)">複合製劑</button>
+    <button class="filter-btn" onclick="filterCards('pde4', this)">PDE-4</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══ BRONCHODILATORS ══ -->
+<div id="bronchodilators">
+  <div class="section-header">
+    <div>
+      <div class="section-subtitle">BRONCHODILATORS · β₂-AGONISTS</div>
+      <div class="section-title">短效 β₂ 促效劑（SABA）</div>
+    </div>
+  </div>
+
+  <div class="drug-grid">
+    <!-- SABA: Salbutamol -->
+    <div class="drug-card" data-class="saba" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(24,85%,93%); color: hsl(24,75%,35%);">SABA</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(24,65%,45%);">短效 β₂ 促效劑</div>
+          <div class="drug-name">Salbutamol（Albuterol）</div>
+          <div class="drug-abbr">Ventolin® · Bricanyl®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">作用起始</div><div class="summary-val">3–5 分鐘</div></div>
+        <div class="summary-item"><div class="summary-label">持續時間</div><div class="summary-val">4–6 小時</div></div>
+        <div class="summary-item"><div class="summary-label">主要適應症</div><div class="summary-val">急性發作</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">藥理機轉</div>
+          <div class="mech-steps">
+            <div class="mech-box">與 β₂ 受體結合</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">腺苷環化酶<br>（Adenylyl Cyclase）活化</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">cAMP ↑↑</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">PKA 活化<br>→ MLC 磷酸化抑制</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">支氣管平滑肌<br>舒張</div>
+          </div>
+          <div class="onset-bar-wrap">
+            <div class="onset-label-row"><span>作用起始</span><span>3–5 min（快速）</span></div>
+            <div class="onset-bar"><div class="onset-fill" style="width:95%; background: hsl(24,75%,55%);"></div></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">代表藥物</div>
+          <div class="drugs-list">
+            <span class="drug-tag" style="color: hsl(24,65%,40%); border-color: hsl(24,60%,80%); background: hsl(24,85%,96%);">Salbutamol（首選）</span>
+            <span class="drug-tag" style="color: hsl(24,65%,40%); border-color: hsl(24,60%,80%); background: hsl(24,85%,96%);">Terbutaline</span>
+            <span class="drug-tag" style="color: hsl(24,65%,40%); border-color: hsl(24,60%,80%); background: hsl(24,85%,96%);">Fenoterol</span>
+            <span class="drug-tag" style="color: hsl(24,65%,40%); border-color: hsl(24,60%,80%); background: hsl(24,85%,96%);">Levalbuterol</span>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">臨床適應症</div>
+          <ul class="indication-list">
+            <li>氣喘急性發作即時緩解（按需使用）</li>
+            <li>COPD 急性惡化（AECOPD）支持治療</li>
+            <li>運動誘發性支氣管痙攣（EIB）預防（運動前 15 分鐘）</li>
+            <li>氣喘嚴重度評估（支氣管擴張劑可逆性試驗）</li>
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">主要副作用</div>
+          <ul class="ae-list">
+            <li>心跳過速（竇性心搏過速）、手抖</li>
+            <li>低鉀血症（大劑量時，因 Na-K-ATPase 活化）</li>
+            <li>高頻使用 → β₂ 受體下調（desensitization）→ 療效減弱</li>
+            <li>GINA 警告：單獨使用 SABA 作為唯一控制藥物已不建議</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- LABA: Formoterol -->
+    <div class="drug-card" data-class="laba" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(200,80%,92%); color: hsl(200,70%,30%);">LABA</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(200,60%,40%);">長效 β₂ 促效劑</div>
+          <div class="drug-name">Formoterol / Salmeterol</div>
+          <div class="drug-abbr">Oxis® · Serevent®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">作用起始</div><div class="summary-val">Formoterol: 1–3 min<br>Salmeterol: 15–30 min</div></div>
+        <div class="summary-item"><div class="summary-label">持續時間</div><div class="summary-val">≥ 12 小時</div></div>
+        <div class="summary-item"><div class="summary-label">主要適應症</div><div class="summary-val">氣喘 / COPD<br>長期控制</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">藥理機轉與分子特性</div>
+          <div class="mech-steps">
+            <div class="mech-box">長碳鏈側鏈<br>→ 脂質膜錨定</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">β₂ 受體持續<br>活化（微儲存庫）</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">cAMP 持續 ↑<br>PKA 長效活化</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">平滑肌舒張<br>≥ 12 小時</div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text2); margin-top:8px;">
+            <strong>Formoterol</strong>：完全促效劑（full agonist），起效快（1–3 min），可作為 MART 療法的緩解藥（ICS-Formoterol 按需）。<br>
+            <strong>Salmeterol</strong>：部分促效劑（partial agonist），起效慢（15–30 min），不可作為急救用途。
+          </p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">代表藥物</div>
+          <div class="drugs-list">
+            <span class="drug-tag" style="color: hsl(200,60%,35%); border-color: hsl(200,55%,80%); background: hsl(200,80%,96%);">Formoterol（Oxis）</span>
+            <span class="drug-tag" style="color: hsl(200,60%,35%); border-color: hsl(200,55%,80%); background: hsl(200,80%,96%);">Salmeterol（Serevent）</span>
+            <span class="drug-tag" style="color: hsl(200,60%,35%); border-color: hsl(200,55%,80%); background: hsl(200,80%,96%);">Indacaterol（Onbrez）</span>
+            <span class="drug-tag" style="color: hsl(200,60%,35%); border-color: hsl(200,55%,80%); background: hsl(200,80%,96%);">Vilanterol（Breo）</span>
+            <span class="drug-tag" style="color: hsl(200,60%,35%); border-color: hsl(200,55%,80%); background: hsl(200,80%,96%);">Olodaterol</span>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">臨床適應症</div>
+          <ul class="indication-list">
+            <li>氣喘：必須與 ICS 合併使用（禁止 LABA 單藥治療氣喘）</li>
+            <li>COPD：LABA 單藥或與 LAMA 組合雙效治療（一線）</li>
+            <li>MART 療法：ICS-Formoterol 作為控制器兼緩解藥（GINA 2022）</li>
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">主要副作用</div>
+          <ul class="ae-list">
+            <li>心跳過速、QTc 延長（大劑量）</li>
+            <li>低鉀血症（與 SABA 類似但較輕）</li>
+            <li>⚠️ 氣喘患者禁止 LABA 單獨使用（FDA Black Box Warning）</li>
+            <li>老年 COPD 患者：可能誘發心律不整（監測心電圖）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMA: Ipratropium -->
+    <div class="drug-card" data-class="sama" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(145,65%,91%); color: hsl(145,55%,28%);">SAMA</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(145,50%,35%);">短效毒蕈鹼拮抗劑</div>
+          <div class="drug-name">Ipratropium Bromide</div>
+          <div class="drug-abbr">Atrovent®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">作用起始</div><div class="summary-val">15–30 分鐘</div></div>
+        <div class="summary-item"><div class="summary-label">持續時間</div><div class="summary-val">4–8 小時</div></div>
+        <div class="summary-item"><div class="summary-label">主要適應症</div><div class="summary-val">COPD / 急性氣喘<br>加強治療</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">藥理機轉</div>
+          <div class="mech-steps">
+            <div class="mech-box">阻斷 M₁ / M₃<br>毒蕈鹼受體</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">抑制 ACh 結合<br>→ 競爭性拮抗</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">IP₃ / DAG ↓<br>細胞內 Ca²⁺ ↓</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">平滑肌舒張<br>+ 腺體分泌減少</div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text2); margin-top:8px;">
+            季銨鹽結構：不易通過血腦屏障，全身性抗膽鹼副作用少。M₃ 阻斷 → 支氣管擴張；M₁ 阻斷 → 抑制神經節傳遞（增強支氣管擴張效果）。
+          </p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">與 SABA 協同作用</div>
+          <ul class="indication-list">
+            <li>急性重度氣喘：Ipratropium + Salbutamol 霧化可增強擴張效果</li>
+            <li>AECOPD 初期：聯合使用比單藥更快速改善 FEV₁</li>
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">主要副作用</div>
+          <ul class="ae-list">
+            <li>口乾（最常見，M₃ 唾液腺阻斷）</li>
+            <li>眼壓升高（需避免藥霧接觸眼睛）、急性青光眼</li>
+            <li>尿滯留（前列腺肥大患者）</li>
+            <li>矛盾性支氣管痙攣（rare）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAMA: Tiotropium -->
+    <div class="drug-card" data-class="lama" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(270,70%,94%); color: hsl(270,55%,35%);">LAMA</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(270,50%,40%);">長效毒蕈鹼拮抗劑</div>
+          <div class="drug-name">Tiotropium / Umeclidinium</div>
+          <div class="drug-abbr">Spiriva® · Incruse®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">作用起始</div><div class="summary-val">30 分鐘</div></div>
+        <div class="summary-item"><div class="summary-label">持續時間</div><div class="summary-val">24 小時（QD）</div></div>
+        <div class="summary-item"><div class="summary-label">主要適應症</div><div class="summary-val">COPD 一線<br>難治氣喘 add-on</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">藥理機轉 — M₃ 選擇性動力學</div>
+          <div class="mech-steps">
+            <div class="mech-box">高親和力結合<br>M₁ / M₃ 受體</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">從 M₂ 快速解離<br>（保留心臟 M₂）</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">M₃ 緩慢解離<br>→ 長效阻斷</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">ACh 介導支氣管<br>收縮解除 24h</div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text2); margin-top:8px;">
+            Tiotropium 對 M₃ 的解離半衰期為 34.7 小時（vs M₂ 3.6 小時），形成長效選擇性，且心臟副作用（心跳影響）比 SAMA 小。
+          </p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">代表藥物</div>
+          <div class="drugs-list">
+            <span class="drug-tag" style="color: hsl(270,50%,35%); border-color: hsl(270,50%,82%); background: hsl(270,70%,97%);">Tiotropium（Spiriva）</span>
+            <span class="drug-tag" style="color: hsl(270,50%,35%); border-color: hsl(270,50%,82%); background: hsl(270,70%,97%);">Umeclidinium（Incruse）</span>
+            <span class="drug-tag" style="color: hsl(270,50%,35%); border-color: hsl(270,50%,82%); background: hsl(270,70%,97%);">Glycopyrronium（Seebri）</span>
+            <span class="drug-tag" style="color: hsl(270,50%,35%); border-color: hsl(270,50%,82%); background: hsl(270,70%,97%);">Aclidinium（Genuair）</span>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">臨床適應症</div>
+          <ul class="indication-list">
+            <li>COPD：所有嚴重度的維持治療（GOLD 首選）</li>
+            <li>氣喘 add-on：Tiotropium 批准用於 Step 4–5 難治性氣喘（GINA）</li>
+            <li>減少 COPD 惡化次數、改善 FEV₁ 和運動耐受性</li>
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">主要副作用</div>
+          <ul class="ae-list">
+            <li>口乾（最常見，但比 SAMA 少）</li>
+            <li>尿滯留（前列腺肥大者禁慎）、便秘</li>
+            <li>急性角閉型青光眼（需避免藥霧入眼）</li>
+            <li>心房顫動（少見，老年 COPD 患者需監測）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ICS ══ -->
+<div id="ics">
+  <div class="section-header">
+    <div>
+      <div class="section-subtitle">INHALED CORTICOSTEROIDS · ANTI-INFLAMMATORY</div>
+      <div class="section-title">吸入性皮質類固醇（ICS）</div>
+    </div>
+  </div>
+
+  <div class="drug-grid">
+    <div class="drug-card" data-class="ics" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(340,70%,93%); color: hsl(340,60%,32%);">ICS</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(340,55%,40%);">吸入性皮質類固醇</div>
+          <div class="drug-name">Budesonide / Fluticasone</div>
+          <div class="drug-abbr">Pulmicort® · Flixotide®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">作用起始</div><div class="summary-val">數小時–數天<br>（累積效果）</div></div>
+        <div class="summary-item"><div class="summary-label">作用機制</div><div class="summary-val">基因轉錄<br>抗炎</div></div>
+        <div class="summary-item"><div class="summary-label">主要適應症</div><div class="summary-val">氣喘控制<br>COPD (嗜酸球)</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">核心抗炎機轉（基因組效應）</div>
+          <div class="mech-steps">
+            <div class="mech-box">ICS 擴散入細胞<br>→ 與 GR 結合</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">GR-GCS 複合體<br>移入細胞核</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">GRE 結合<br>→ 抗炎基因 ↑</div>
+            <div class="mech-arrow">+</div>
+            <div class="mech-box">NF-κB / AP-1<br>抑制 → 炎症基因 ↓</div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text2); margin-top:8px;">
+            抑制靶點：IL-4、IL-5、IL-13、TNF-α、GM-CSF 等細胞激素；抑制嗜酸球活化、T 細胞募集、肥大細胞穩定化、杯狀細胞增生。
+          </p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">效能比較（等效劑量 mcg/day BDP equivalent）</div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:12.5px; min-width:360px;">
+              <tr style="background:var(--surface2);">
+                <th style="padding:7px 10px; text-align:left; font-weight:700; font-size:11px; color:var(--text2);">藥物</th>
+                <th style="padding:7px 10px; text-align:center; font-size:11px; color:var(--text2);">低劑量</th>
+                <th style="padding:7px 10px; text-align:center; font-size:11px; color:var(--text2);">中劑量</th>
+                <th style="padding:7px 10px; text-align:center; font-size:11px; color:var(--text2);">高劑量</th>
+                <th style="padding:7px 10px; text-align:center; font-size:11px; color:var(--text2);">口腔生體利用率</th>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px 10px; font-weight:600;">Budesonide</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">200–400</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">400–800</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">&gt;800</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">11%</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px 10px; font-weight:600;">Fluticasone propionate</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">100–250</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">250–500</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">&gt;500</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">&lt;1%</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:7px 10px; font-weight:600;">Beclomethasone (BDP)</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">200–500</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">500–1000</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">&gt;1000</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">26%</td>
+              </tr>
+              <tr>
+                <td style="padding:7px 10px; font-weight:600;">Ciclesonide</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">80–160</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">160–320</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">&gt;320</td>
+                <td style="padding:7px 10px; text-align:center; color:var(--text2);">&lt;1%</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">主要副作用</div>
+          <ul class="ae-list">
+            <li>口腔念珠菌感染（使用後漱口可減少）</li>
+            <li>聲音沙啞（喉部肌病）</li>
+            <li>高劑量長期：骨質疏鬆、皮膚變薄（全身吸收少量）</li>
+            <li>COPD 高劑量 ICS → 增加肺炎風險（Fluticasone 相對明顯）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMBINATION ══ -->
+<div id="combination">
+  <div class="section-header">
+    <div>
+      <div class="section-subtitle">COMBINATION THERAPIES · DUAL &amp; TRIPLE</div>
+      <div class="section-title">複合製劑（雙效 / 三聯療法）</div>
+    </div>
+  </div>
+
+  <div class="drug-grid">
+    <!-- ICS/LABA -->
+    <div class="drug-card" data-class="combo" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(175,60%,91%); color: hsl(175,55%,25%);">ICS/<br>LABA</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(175,50%,32%);">雙效複合製劑</div>
+          <div class="drug-name">ICS + LABA 固定劑型</div>
+          <div class="drug-abbr">Seretide® · Symbicort® · Relvar®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">協同機轉</div><div class="summary-val">GR 上調<br>+ β₂ 上調</div></div>
+        <div class="summary-item"><div class="summary-label">首選適應症</div><div class="summary-val">氣喘 Step 3–4</div></div>
+        <div class="summary-item"><div class="summary-label">代表組合</div><div class="summary-val">4 種固定劑型</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">協同藥理機轉</div>
+          <p style="font-size:13px; color:var(--text2);">
+            <strong>ICS → LABA 協同</strong>：ICS 上調 β₂ 受體表現（gene transcription），避免長期 LABA 使用後的受體下調（desensitization）。<br>
+            <strong>LABA → ICS 協同</strong>：LABA 活化 GR（Glucocorticoid Receptor），增強 ICS 核內抗炎基因轉錄效率，減少所需 ICS 劑量。
+          </p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">代表藥物</div>
+          <div class="drugs-list">
+            <span class="drug-tag" style="color: hsl(175,50%,28%); border-color: hsl(175,50%,80%); background: hsl(175,60%,96%);">Fluticasone/Salmeterol（Seretide）</span>
+            <span class="drug-tag" style="color: hsl(175,50%,28%); border-color: hsl(175,50%,80%); background: hsl(175,60%,96%);">Budesonide/Formoterol（Symbicort）</span>
+            <span class="drug-tag" style="color: hsl(175,50%,28%); border-color: hsl(175,50%,80%); background: hsl(175,60%,96%);">Fluticasone furoate/Vilanterol（Relvar）</span>
+            <span class="drug-tag" style="color: hsl(175,50%,28%); border-color: hsl(175,50%,80%); background: hsl(175,60%,96%);">Beclomethasone/Formoterol（Foster）</span>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">MART 療法（Maintenance and Reliever Therapy）</div>
+          <ul class="indication-list">
+            <li>Budesonide/Formoterol 可同時作為控制藥及緩解藥（GINA 2022 推薦）</li>
+            <li>降低重度惡化發生率（比 ICS/LABA + 額外 SABA 更有效）</li>
+            <li>適用成人及青少年 Step 3–4 氣喘</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- LABA/LAMA -->
+    <div class="drug-card" data-class="combo" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(50,85%,90%); color: hsl(50,75%,28%);">LABA/<br>LAMA</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(50,65%,35%);">雙效支氣管擴張劑</div>
+          <div class="drug-name">LABA + LAMA 固定劑型</div>
+          <div class="drug-abbr">Ultibro® · Anoro® · Spiolto®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">協同機轉</div><div class="summary-val">cAMP ↑<br>+ Ca²⁺ ↓</div></div>
+        <div class="summary-item"><div class="summary-label">首選適應症</div><div class="summary-val">COPD Group B/E</div></div>
+        <div class="summary-item"><div class="summary-label">優於</div><div class="summary-val">ICS/LABA（FEV₁）</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">雙重支氣管擴張機轉</div>
+          <div class="mech-steps">
+            <div class="mech-box">LABA<br>cAMP ↑ → PKA ↑</div>
+            <div class="mech-arrow">+</div>
+            <div class="mech-box">LAMA<br>IP₃ ↓ → Ca²⁺ ↓</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">MLC 磷酸化 ↓<br>從雙路徑抑制</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">最大化支氣管<br>擴張效果</div>
+          </div>
+          <p style="font-size:12.5px; color:var(--text2); margin-top:8px;">
+            網絡 Meta 分析顯示：LABA/LAMA 在改善 trough FEV₁ 及降低惡化風險方面<strong>優於 ICS/LABA</strong>（Calzetta et al., 2019）。Glycopyrronium/Indacaterol 的惡化風險降低效果最顯著。
+          </p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">代表藥物</div>
+          <div class="drugs-list">
+            <span class="drug-tag" style="color: hsl(50,65%,32%); border-color: hsl(50,65%,80%); background: hsl(50,85%,96%);">Indacaterol/Glycopyrronium（Ultibro）</span>
+            <span class="drug-tag" style="color: hsl(50,65%,32%); border-color: hsl(50,65%,80%); background: hsl(50,85%,96%);">Umeclidinium/Vilanterol（Anoro）</span>
+            <span class="drug-tag" style="color: hsl(50,65%,32%); border-color: hsl(50,65%,80%); background: hsl(50,85%,96%);">Tiotropium/Olodaterol（Spiolto）</span>
+            <span class="drug-tag" style="color: hsl(50,65%,32%); border-color: hsl(50,65%,80%); background: hsl(50,85%,96%);">Aclidinium/Formoterol（Duaklir）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Triple therapy -->
+    <div class="drug-card" data-class="combo" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(175,60%,91%); color: hsl(175,55%,25%); font-size:10px;">ICS/<br>LABA/<br>LAMA</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(175,50%,32%);">單一吸入器三聯療法（SITT）</div>
+          <div class="drug-name">Triple Therapy（三聯）</div>
+          <div class="drug-abbr">Trixeo® · Trimbow® · Breztri®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">三重機轉</div><div class="summary-val">抗炎 +<br>雙效擴張</div></div>
+        <div class="summary-item"><div class="summary-label">COPD 適應</div><div class="summary-val">惡化高風險<br>嗜酸球表型</div></div>
+        <div class="summary-item"><div class="summary-label">氣喘適應</div><div class="summary-val">ICS/LABA 不足<br>控制者</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">三聯療法指徵（GOLD 2023 / GINA 2022）</div>
+          <ul class="indication-list">
+            <li><strong>COPD</strong>：LABA/LAMA 仍有頻繁惡化 + 血嗜酸球 ≥ 300/μL → 加 ICS（三聯）</li>
+            <li><strong>氣喘</strong>：ICS/LABA 控制不足（Step 4）→ 加 Tiotropium 或選用 ICS/LABA/LAMA SITT</li>
+            <li>減少住院率、改善 FEV₁、降低死亡率（IMPACT / ETHOS / KRONOS 試驗）</li>
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">代表藥物</div>
+          <div class="drugs-list">
+            <span class="drug-tag" style="color: hsl(175,50%,28%); border-color: hsl(175,50%,80%); background: hsl(175,60%,96%);">FF/UMEC/VI（Trixeo，Ellipta）</span>
+            <span class="drug-tag" style="color: hsl(175,50%,28%); border-color: hsl(175,50%,80%); background: hsl(175,60%,96%);">BDP/Formoterol/Glycopyrronium（Trimbow）</span>
+            <span class="drug-tag" style="color: hsl(175,50%,28%); border-color: hsl(175,50%,80%); background: hsl(175,60%,96%);">Budesonide/Glycopyrrolate/Formoterol（Breztri）</span>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">主要副作用</div>
+          <ul class="ae-list">
+            <li>肺炎風險略增（ICS 成分，尤其 Fluticasone 基底）</li>
+            <li>口乾（LAMA 成分）、聲音沙啞（ICS 成分）</li>
+            <li>整體安全性與 ICS/LABA 雙聯相近（Agusti et al., 2021）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PDE-4 ══ -->
+<div id="pde4">
+  <div class="section-header">
+    <div>
+      <div class="section-subtitle">PHOSPHODIESTERASE-4 INHIBITOR · NON-STEROIDAL ANTI-INFLAMMATORY</div>
+      <div class="section-title">PDE-4 抑制劑（磷酸二酯酶抑制劑）</div>
+    </div>
+  </div>
+
+  <div class="drug-grid">
+    <div class="drug-card" data-class="pde4" onclick="toggleCard(this)">
+      <div class="card-top">
+        <div class="class-badge" style="background: hsl(50,85%,90%); color: hsl(50,75%,28%);">PDE-4</div>
+        <div class="card-title-area">
+          <div class="drug-class-label" style="color: hsl(50,65%,35%);">PDE-4 抑制劑</div>
+          <div class="drug-name">Roflumilast / Ensifentrine</div>
+          <div class="drug-abbr">Daliresp® · Ohtuvayre®</div>
+        </div>
+        <div class="toggle-icon">▾</div>
+      </div>
+      <div class="card-summary">
+        <div class="summary-item"><div class="summary-label">作用機制</div><div class="summary-val">cAMP 水解<br>抑制</div></div>
+        <div class="summary-item"><div class="summary-label">主要適應症</div><div class="summary-val">COPD 重度<br>慢性支氣管炎</div></div>
+        <div class="summary-item"><div class="summary-label">給藥方式</div><div class="summary-val">口服（Roflumilast）<br>吸入（Ensifentrine）</div></div>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-heading">藥理機轉</div>
+          <div class="mech-steps">
+            <div class="mech-box">抑制 PDE-4<br>（cAMP 水解酶）</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">細胞內 cAMP ↑↑</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">PKA 活化<br>→ 免疫細胞抑制</div>
+            <div class="mech-arrow">+</div>
+            <div class="mech-box">中性球 / 嗜酸球<br>活化 ↓</div>
+            <div class="mech-arrow">→</div>
+            <div class="mech-box">氣道炎症 ↓<br>黏液分泌 ↓</div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">Ensifentrine（PDE 3/4 雙重抑制）</div>
+          <p style="font-size:13px; color:var(--text2);">
+            2024 年 FDA 批准的吸入型新藥，同時抑制 PDE3（支氣管擴張）和 PDE4（抗炎），在 COPD 維持治療中達到雙重效果，不透過全身吸收，減少口服 Roflumilast 的胃腸道副作用。
+          </p>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">臨床適應症</div>
+          <ul class="indication-list">
+            <li>重度 COPD（FEV₁ &lt; 50%）+ 慢性支氣管炎表型 + 頻繁惡化</li>
+            <li>加在現有 LABA ± LAMA 治療之上（add-on）</li>
+            <li>嚴重氣喘：研究顯示可比 ICS 改善 FEV₁（但仍屬研究階段）</li>
+          </ul>
+        </div>
+        <div class="detail-section">
+          <div class="detail-heading">主要副作用</div>
+          <ul class="ae-list">
+            <li>噁心、腹瀉、體重減輕（最常見，口服 Roflumilast）</li>
+            <li>頭痛、失眠、情緒變化（cAMP 中樞效應）</li>
+            <li>憂鬱症傾向（有精神疾病史者慎用）</li>
+            <li>Ensifentrine 吸入：局部副作用少，胃腸副作用明顯改善</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPARISON TABLE ══ -->
+<div id="compare" class="compare-section">
+  <div class="section-header">
+    <div>
+      <div class="section-subtitle">SIDE-BY-SIDE COMPARISON</div>
+      <div class="section-title">各類 MDI 藥物快速比較</div>
+    </div>
+  </div>
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>藥物類別</th>
+          <th>受體 / 靶點</th>
+          <th>代表藥物</th>
+          <th>作用起始</th>
+          <th>持續時間</th>
+          <th>主要適應症</th>
+          <th>主要副作用</th>
+          <th>給藥頻次</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label" style="color: hsl(24,70%,40%);">SABA</td>
+          <td>β₂ adrenergic agonist</td>
+          <td>Salbutamol、Terbutaline</td>
+          <td>3–5 分鐘</td>
+          <td>4–6 小時</td>
+          <td>急性氣喘 / COPD 緩解</td>
+          <td>心跳過速、手抖、低鉀</td>
+          <td>PRN（按需）</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(200,60%,35%);">LABA</td>
+          <td>β₂ adrenergic agonist（長效）</td>
+          <td>Formoterol、Salmeterol、Indacaterol</td>
+          <td>1–30 分鐘</td>
+          <td>≥ 12 小時</td>
+          <td>氣喘（+ICS）/ COPD 維持</td>
+          <td>QTc 延長、低鉀（少見）</td>
+          <td>BID 或 QD</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(145,50%,32%);">SAMA</td>
+          <td>M₁/M₃ muscarinic antagonist</td>
+          <td>Ipratropium（Atrovent）</td>
+          <td>15–30 分鐘</td>
+          <td>4–8 小時</td>
+          <td>COPD 急性 / 氣喘 add-on</td>
+          <td>口乾、眼壓升高、尿滯留</td>
+          <td>TID–QID</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(270,50%,38%);">LAMA</td>
+          <td>M₁/M₃ muscarinic antagonist（長效）</td>
+          <td>Tiotropium、Umeclidinium、Glycopyrronium</td>
+          <td>30 分鐘</td>
+          <td>24 小時</td>
+          <td>COPD 一線 / 氣喘 Step 4</td>
+          <td>口乾（輕度）、尿滯留</td>
+          <td>QD</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(340,55%,38%);">ICS</td>
+          <td>Glucocorticoid receptor（GR）</td>
+          <td>Budesonide、Fluticasone、Ciclesonide</td>
+          <td>數小時–數天</td>
+          <td>持續用藥</td>
+          <td>氣喘長期控制（必需）</td>
+          <td>口腔念珠菌、聲沙、骨鬆（高劑量）</td>
+          <td>BID 或 QD</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(175,50%,28%);">ICS/LABA</td>
+          <td>GR + β₂（協同）</td>
+          <td>Seretide、Symbicort、Relvar</td>
+          <td>即時（LABA）</td>
+          <td>≥ 12 小時</td>
+          <td>氣喘 Step 3–4 / COPD add-on</td>
+          <td>ICS + LABA 副作用合一</td>
+          <td>BID 或 QD</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(50,65%,32%);">LABA/LAMA</td>
+          <td>β₂ + M₃（雙重支氣管擴張）</td>
+          <td>Ultibro、Anoro、Spiolto</td>
+          <td>30 分鐘</td>
+          <td>24 小時</td>
+          <td>COPD Group B/E 一線</td>
+          <td>口乾（LAMA）、心跳稍快（LABA）</td>
+          <td>QD</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(175,50%,28%);">ICS/LABA/<br>LAMA</td>
+          <td>GR + β₂ + M₃（三重）</td>
+          <td>Trixeo、Trimbow、Breztri</td>
+          <td>即時（LABA）</td>
+          <td>24 小時</td>
+          <td>COPD 重度 / 氣喘 Step 4–5</td>
+          <td>肺炎風險略增（ICS）</td>
+          <td>QD 或 BID</td>
+        </tr>
+        <tr>
+          <td class="row-label" style="color: hsl(50,65%,30%);">PDE-4 抑制劑</td>
+          <td>PDE-4（/ PDE-3）cAMP 保存</td>
+          <td>Roflumilast、Ensifentrine</td>
+          <td>數週（累積）</td>
+          <td>持續用藥</td>
+          <td>重度 COPD + 慢性支氣管炎</td>
+          <td>噁心、腹瀉、體重減輕、憂鬱</td>
+          <td>QD（口服）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══ RECEPTOR DIAGRAM ══ -->
+<div id="receptor" class="receptor-section">
+  <div class="section-header" style="border:none; padding:0; margin-bottom:12px;">
+    <div>
+      <div class="section-subtitle">RECEPTOR PHARMACOLOGY</div>
+      <div class="section-title">受體藥理學圖解</div>
+    </div>
+  </div>
+  <p style="color:var(--text2); font-size:13.5px; max-width:700px; margin-bottom:0;">MDI 藥物主要作用於三類受體：β₂ 腎上腺素受體、毒蕈鹼受體（M₁/M₃）、糖皮質激素受體（GR）。理解各受體分佈與效應是選藥的理論基礎。</p>
+  <div class="receptor-grid">
+    <div class="receptor-card">
+      <div class="receptor-name" style="color: hsl(24,70%,40%);">β₂ 受體</div>
+      <div class="receptor-type">ADRB2 · Gs-coupled GPCR</div>
+      <div class="receptor-desc">
+        <strong>分佈</strong>：氣道平滑肌（最多）、肥大細胞、嗜酸球、血管平滑肌<br><br>
+        <strong>訊號路徑</strong>：Gs → Adenylyl Cyclase → cAMP ↑ → PKA → MLCK 抑制、BK 通道開放 → 平滑肌舒張<br><br>
+        <strong>藥物靶點</strong>：SABA（短效促效劑）/ LABA（長效促效劑）
+      </div>
+    </div>
+    <div class="receptor-card">
+      <div class="receptor-name" style="color: hsl(270,50%,38%);">M₃ 受體</div>
+      <div class="receptor-type">CHRM3 · Gq-coupled GPCR</div>
+      <div class="receptor-desc">
+        <strong>分佈</strong>：氣道平滑肌、黏液腺、胃腸道、膀胱逼尿肌<br><br>
+        <strong>訊號路徑</strong>：Gq → PLC → IP₃ + DAG → IP₃ 釋放 ER Ca²⁺ → MLC 磷酸化 → 平滑肌收縮（ACh 正常作用）<br><br>
+        <strong>藥物靶點</strong>：SAMA（Ipratropium）/ LAMA（Tiotropium 等）拮抗此受體
+      </div>
+    </div>
+    <div class="receptor-card">
+      <div class="receptor-name" style="color: hsl(340,55%,38%);">GR（糖皮質激素受體）</div>
+      <div class="receptor-type">NR3C1 · Nuclear Receptor</div>
+      <div class="receptor-desc">
+        <strong>分佈</strong>：肺泡上皮、氣道上皮、免疫細胞（T 細胞、嗜酸球）<br><br>
+        <strong>訊號路徑</strong>：ICS 進入細胞 → 結合胞質 GR → GR-HSP90 解離 → GR-GCS 進核 → GRE 結合 → 抗炎基因 ↑（如 IκBα）、促炎基因 ↓（NF-κB 抑制）<br><br>
+        <strong>藥物靶點</strong>：ICS（Budesonide、Fluticasone 等）
+      </div>
+    </div>
+    <div class="receptor-card">
+      <div class="receptor-name" style="color: hsl(50,65%,30%);">PDE-4</div>
+      <div class="receptor-type">磷酸二酯酶 4 型 · cAMP 水解酶</div>
+      <div class="receptor-desc">
+        <strong>分佈</strong>：炎症細胞（中性球、巨噬細胞、嗜酸球）、氣道平滑肌、上皮細胞<br><br>
+        <strong>訊號路徑</strong>：PDE-4 抑制 → cAMP 蓄積 → PKA ↑ → 炎症介質合成 ↓、黏液分泌 ↓、免疫細胞遷移抑制<br><br>
+        <strong>藥物靶點</strong>：Roflumilast、Ensifentrine（PDE 3/4 雙重抑制）
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ══ REFERENCES ══ -->
+<div class="ref-section" id="references">
+  <div class="ref-header">📚 參考文獻（Based on articles retrieved from PubMed）</div>
+  <ol class="ref-list">
+    <li class="ref-item">
+      <span class="ref-num">[1]</span>
+      <div>Jacques MR, Kuhn BT, Albertson TE. Update on the pharmacological treatment of chronic obstructive pulmonary disease. <em>Expert Opin Pharmacother.</em> 2024;25(14):1903–1922. PMID: 39344061 · <a href="https://doi.org/10.1080/14656566.2024.2409322" target="_blank">doi:10.1080/14656566.2024.2409322</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[2]</span>
+      <div>Agusti A, Fabbri L, Lahousse L, Singh D, Papi A. Single inhaler triple therapy (SITT) in asthma: Systematic review and practice implications. <em>Allergy.</em> 2021;77(4):1105–1113. PMID: 34478578 · <a href="https://doi.org/10.1111/all.15076" target="_blank">doi:10.1111/all.15076</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[3]</span>
+      <div>Calzetta L, Di Marco F, Blasi F, et al. Impact of ICS/LABA and LABA/LAMA FDCs on functional and clinical outcomes in COPD: A network meta-analysis. <em>Pulm Pharmacol Ther.</em> 2019;59:101855. PMID: 31639476 · <a href="https://doi.org/10.1016/j.pupt.2019.101855" target="_blank">doi:10.1016/j.pupt.2019.101855</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[4]</span>
+      <div>Papi A, Fabbri LM, Kerstjens HAM, et al. Inhaled long-acting muscarinic antagonists in asthma — A narrative review. <em>Eur J Intern Med.</em> 2021;85:14–22. PMID: 33563506 · <a href="https://doi.org/10.1016/j.ejim.2021.01.027" target="_blank">doi:10.1016/j.ejim.2021.01.027</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[5]</span>
+      <div>Kawamatawong T. Phosphodiesterase-4 Inhibitors for Non-COPD Respiratory Diseases. <em>Front Pharmacol.</em> 2021;12:518345. PMID: 34434103 · <a href="https://doi.org/10.3389/fphar.2021.518345" target="_blank">doi:10.3389/fphar.2021.518345</a></div>
+    </li>
+  </ol>
+</div>
+
+<footer>
+  <span>⚕ MDI 吸入藥物分類參考手冊 · PubMed Evidence-Based · 2024</span>
+  <span>資料僅供臨床教育參考，實際處方請依最新指引及個別病情判斷</span>
+</footer>
+
+<script>
+function toggleCard(card) {
+  card.classList.toggle('expanded');
+}
+
+function filterCards(cls, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.drug-card').forEach(card => {
+    if (cls === 'all' || card.dataset.class === cls) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  // Show/hide section headers
+  document.querySelectorAll('[id]').forEach(sec => {
+    if (['bronchodilators','ics','combination','pde4'].includes(sec.id)) {
+      const cards = sec.querySelectorAll('.drug-card');
+      const visible = Array.from(cards).some(c => c.style.display !== 'none');
+      sec.style.display = visible ? '' : 'none';
+    }
+  });
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>

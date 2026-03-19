@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>氧氣療法 · 呼吸支持 · 呼吸機參數</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #07090f;
+  --s1:       #0e1218;
+  --s2:       #141a24;
+  --s3:       #1a2230;
+  --border:   #1e2a3a;
+  --border2:  #243040;
+
+  /* Oxygen level palette */
+  --o2-cyan:  #00e5cc;
+  --o2-blue:  #3b9eff;
+  --o2-amber: #f5a623;
+  --o2-red:   #ff4c6a;
+  --o2-green: #2dd4a0;
+  --o2-purple:#a78bfa;
+  --o2-slate: #64748b;
+
+  --text:     #e2eaf4;
+  --text2:    #8da0b8;
+  --text3:    #3f5068;
+
+  --r: 10px;
+  --glow-cyan: 0 0 24px rgba(0,229,204,0.18);
+  --glow-blue: 0 0 24px rgba(59,158,255,0.18);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ──────────── HEADER ──────────── */
+header {
+  background: rgba(7,9,15,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 300;
+  padding: 0 max(20px, calc((100vw - 1280px)/2));
+}
+.hdr {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  height: 54px; gap: 16px;
+}
+.hdr-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.brand-dot {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: linear-gradient(135deg, var(--o2-cyan), var(--o2-blue));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 15px;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+.brand-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text3);
+  letter-spacing: 0.06em;
+}
+.hdr-nav {
+  display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto;
+  scrollbar-width: none;
+}
+.hdr-nav::-webkit-scrollbar { display: none; }
+.hdr-nav a {
+  color: var(--text3); font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  text-decoration: none; padding: 4px 9px;
+  border-radius: 5px; white-space: nowrap;
+  transition: color .18s, background .18s;
+}
+.hdr-nav a:hover { color: var(--o2-cyan); background: rgba(0,229,204,.07); }
+
+/* ──────────── HERO ──────────── */
+.hero {
+  padding: 60px max(20px, calc((100vw - 1280px)/2)) 48px;
+  position: relative; overflow: hidden;
+}
+/* animated background circles */
+.hero::before, .hero::after {
+  content: '';
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.hero::before {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0,229,204,.07) 0%, transparent 70%);
+  top: -150px; right: -80px;
+  animation: pulse 6s ease-in-out infinite;
+}
+.hero::after {
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(59,158,255,.06) 0%, transparent 70%);
+  bottom: -100px; left: 10%;
+  animation: pulse 8s ease-in-out infinite reverse;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: .7; }
+}
+.hero-eye {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(0,229,204,.06); border: 1px solid rgba(0,229,204,.2);
+  color: var(--o2-cyan); font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 18px;
+}
+.hero-eye::before { content: '●'; font-size: 7px; animation: blink 2s step-end infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 800; line-height: 1.12;
+  margin-bottom: 14px;
+  background: linear-gradient(120deg, #e2eaf4 0%, var(--o2-cyan) 60%, var(--o2-blue) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-desc {
+  color: var(--text2); font-size: 14px;
+  max-width: 620px; margin-bottom: 28px;
+}
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.chip {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  padding: 5px 12px; border-radius: 6px; border: 1px solid;
+  transition: box-shadow .2s;
+}
+.chip:hover { box-shadow: var(--glow-cyan); }
+.chip-c { color: var(--o2-cyan); border-color: rgba(0,229,204,.2); background: rgba(0,229,204,.06); }
+.chip-b { color: var(--o2-blue); border-color: rgba(59,158,255,.2); background: rgba(59,158,255,.06); }
+.chip-a { color: var(--o2-amber); border-color: rgba(245,166,35,.2); background: rgba(245,166,35,.06); }
+.chip-r { color: var(--o2-red); border-color: rgba(255,76,106,.2); background: rgba(255,76,106,.06); }
+.chip-g { color: var(--o2-green); border-color: rgba(45,212,160,.2); background: rgba(45,212,160,.06); }
+.chip-p { color: var(--o2-purple); border-color: rgba(167,139,250,.2); background: rgba(167,139,250,.06); }
+
+/* ──────────── MAIN ──────────── */
+main {
+  max-width: 1280px; margin: 0 auto;
+  padding: 40px 20px 80px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+/* sidebar TOC */
+.toc {
+  position: sticky; top: 70px;
+}
+.toc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--text3);
+  margin-bottom: 10px;
+}
+.toc-links { list-style: none; }
+.toc-links li { margin-bottom: 1px; }
+.toc-links a {
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none; color: var(--text3);
+  font-size: 12px; padding: 6px 10px;
+  border-radius: 6px; border-left: 2px solid transparent;
+  transition: all .18s;
+}
+.toc-links a:hover { color: var(--text); background: var(--s2); border-left-color: var(--o2-cyan); }
+.toc-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+/* content column */
+.content-col { min-width: 0; }
+
+/* ──────────── SECTION ──────────── */
+.section { margin-bottom: 52px; }
+.sec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 6px;
+}
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--text); margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ──────────── OXYGEN DEVICE CARDS ──────────── */
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px; margin-bottom: 8px;
+}
+.dev-card {
+  background: var(--s1); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+}
+.dev-card:hover { border-color: var(--border2); box-shadow: 0 4px 20px rgba(0,0,0,.4); }
+.dev-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px; border-bottom: 1px solid var(--border);
+}
+.dev-icon {
+  width: 38px; height: 38px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.dev-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.dev-en { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text3); }
+.dev-body { padding: 14px 18px; }
+.dev-specs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 12px;
+}
+.spec-item { background: var(--s2); border-radius: 6px; padding: 8px 10px; }
+.spec-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); margin-bottom: 2px; }
+.spec-val { font-size: 13px; font-weight: 600; }
+.dev-notes { font-size: 12.5px; color: var(--text2); }
+.dev-notes li { margin-bottom: 3px; list-style: none; padding-left: 14px; position: relative; }
+.dev-notes li::before { content: '→'; position: absolute; left: 0; color: var(--text3); }
+
+/* FiO2 bar */
+.fio2-bar-wrap { margin: 10px 0 12px; }
+.fio2-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--text3); margin-bottom: 4px; display: flex; justify-content: space-between; }
+.fio2-track { height: 8px; background: var(--s3); border-radius: 10px; overflow: hidden; }
+.fio2-fill { height: 100%; border-radius: 10px; position: relative; }
+
+/* SpO2 target band */
+.spo2-banner {
+  background: var(--s2); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 18px 22px;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 20px;
+  flex-wrap: wrap;
+}
+.spo2-big { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; }
+.spo2-detail { flex: 1; min-width: 180px; }
+.spo2-detail h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.spo2-detail p { font-size: 13px; color: var(--text2); }
+
+/* ──────────── ALERT BOXES ──────────── */
+.alert {
+  border-left: 3px solid; padding: 12px 16px;
+  border-radius: 0 8px 8px 0; margin: 14px 0;
+  font-size: 13px;
+}
+.alert-warn  { border-color: var(--o2-amber); background: rgba(245,166,35,.07); color: #d4921a; }
+.alert-crit  { border-color: var(--o2-red);   background: rgba(255,76,106,.07);  color: var(--o2-red); }
+.alert-info  { border-color: var(--o2-cyan);  background: rgba(0,229,204,.07);   color: var(--o2-cyan); }
+.alert-ok    { border-color: var(--o2-green); background: rgba(45,212,160,.07);  color: var(--o2-green); }
+
+/* ──────────── VENTILATOR PARAMS ──────────── */
+.vent-mode-tabs {
+  display: flex; gap: 0;
+  background: var(--s2); border-radius: 8px;
+  padding: 3px; margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.vmt-btn {
+  flex: 1; border: none; background: none;
+  color: var(--text2); font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; padding: 7px 12px;
+  border-radius: 6px; cursor: pointer;
+  transition: all .18s; white-space: nowrap;
+}
+.vmt-btn.active { background: var(--s3); color: var(--o2-cyan); box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+
+.vent-panel { display: none; }
+.vent-panel.active { display: block; }
+
+.param-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px; margin-bottom: 20px;
+}
+.param-card {
+  background: var(--s1); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 16px 18px;
+  transition: border-color .2s;
+}
+.param-card:hover { border-color: var(--border2); }
+.param-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: .06em;
+  color: var(--text3); text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.param-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px; font-weight: 800;
+  line-height: 1.1; margin-bottom: 4px;
+}
+.param-unit { font-size: 13px; font-weight: 400; color: var(--text3); }
+.param-desc { font-size: 12.5px; color: var(--text2); margin-top: 8px; line-height: 1.55; }
+.param-warn { font-size: 11.5px; margin-top: 6px; padding: 5px 8px; border-radius: 5px; }
+
+/* ──────────── ARDS TABLE ──────────── */
+.ards-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
+.ards-table th {
+  background: var(--s2); color: var(--text3);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 9px 14px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.ards-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  color: var(--text2); vertical-align: top;
+}
+.ards-table td:first-child { color: var(--text); font-weight: 600; }
+.ards-table tr:last-child td { border-bottom: none; }
+.ards-table tr:hover td { background: rgba(255,255,255,.02); }
+
+/* ──────────── HFNC / NIV FLOW ──────────── */
+.flow-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 12px 0;
+}
+.flow-box {
+  background: var(--s2); border: 1px solid var(--border2);
+  border-radius: 7px; padding: 7px 13px;
+  font-size: 12.5px; color: var(--text); line-height: 1.35;
+  text-align: center;
+}
+.flow-arrow { color: var(--text3); font-size: 16px; }
+.flow-box.highlight { border-color: var(--o2-cyan); background: rgba(0,229,204,.06); color: var(--o2-cyan); }
+
+/* ──────────── COMPARISON MATRIX ──────────── */
+.matrix-wrap { overflow-x: auto; margin-bottom: 8px; }
+.matrix {
+  width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 700px;
+}
+.matrix th {
+  background: var(--s2); color: var(--text3);
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.matrix td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: middle; }
+.matrix td:first-child { color: var(--text); font-weight: 700; }
+.matrix tr:last-child td { border-bottom: none; }
+.matrix tr:hover td { background: rgba(255,255,255,.02); }
+.tag-s { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 3px; border: 1px solid; margin: 1px; }
+
+/* ──────────── REFERENCE ──────────── */
+.ref-section { max-width: 1280px; margin: 0 auto; padding: 0 20px 64px; }
+.ref-hdr {
+  font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.ref-list { list-style: none; }
+.ref-item {
+  display: flex; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px; color: var(--text2); line-height: 1.6;
+}
+.ref-num { flex-shrink: 0; width: 22px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text3); padding-top: 2px; }
+.ref-item a { color: var(--o2-cyan); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+.ref-item a:hover { text-decoration: underline; }
+
+/* ──────────── FOOTER ──────────── */
+footer {
+  background: var(--s1); border-top: 1px solid var(--border);
+  padding: 18px max(20px, calc((100vw - 1280px)/2));
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--text3);
+}
+
+/* ──────────── RESPONSIVE ──────────── */
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+  .toc { display: none; }
+  .hero h1 { font-size: 28px; }
+  .hdr-nav { display: none; }
+  .param-grid { grid-template-columns: 1fr; }
+  .device-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <a href="#" class="hdr-brand">
+      <div class="brand-dot">🫁</div>
+      <div>
+        <div class="brand-name">Respiratory Support</div>
+        <div class="brand-sub">O₂ Therapy · Ventilator Settings · 2025</div>
+      </div>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#o2devices">氧氣裝置</a>
+      <a href="#targets">SpO₂ 目標</a>
+      <a href="#hfnc">HFNC</a>
+      <a href="#niv">NIV / BiPAP</a>
+      <a href="#vent">呼吸機參數</a>
+      <a href="#ards">ARDS 策略</a>
+      <a href="#compare">比較矩陣</a>
+      <a href="#references">參考文獻</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eye">Evidence-Based · Critical Care</div>
+  <h1>氧氣療法 &amp; 呼吸支持<br>完整臨床參考指引</h1>
+  <p class="hero-desc">涵蓋低流量至高流量氧氣裝置、HFNC、NIV（CPAP / BiPAP）、侵入性機械通氣參數設定，以及 ARDS 肺保護策略，依據最新 ERS / ESICM 指引整合。</p>
+  <div class="hero-chips">
+    <span class="chip chip-c">低流量 O₂ 裝置</span>
+    <span class="chip chip-b">高流量 HFNC</span>
+    <span class="chip chip-g">NIV BiPAP/CPAP</span>
+    <span class="chip chip-a">呼吸機模式</span>
+    <span class="chip chip-r">ARDS 保護策略</span>
+    <span class="chip chip-p">拔管後管理</span>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<main>
+  <!-- Sidebar TOC -->
+  <aside class="toc">
+    <div class="toc-title">目錄</div>
+    <ul class="toc-links">
+      <li><a href="#o2devices"><span class="toc-dot" style="background:var(--o2-cyan)"></span>氧氣給予裝置</a></li>
+      <li><a href="#targets"><span class="toc-dot" style="background:var(--o2-green)"></span>SpO₂ 目標值</a></li>
+      <li><a href="#hfnc"><span class="toc-dot" style="background:var(--o2-blue)"></span>HFNC 高流量</a></li>
+      <li><a href="#niv"><span class="toc-dot" style="background:var(--o2-purple)"></span>NIV / BiPAP</a></li>
+      <li><a href="#vent"><span class="toc-dot" style="background:var(--o2-amber)"></span>呼吸機參數</a></li>
+      <li><a href="#ards"><span class="toc-dot" style="background:var(--o2-red)"></span>ARDS 策略</a></li>
+      <li><a href="#compare"><span class="toc-dot" style="background:var(--o2-slate)"></span>快速比較</a></li>
+      <li><a href="#references"><span class="toc-dot" style="background:var(--text3)"></span>參考文獻</a></li>
+    </ul>
+  </aside>
+
+  <!-- Content -->
+  <div class="content-col">
+
+    <!-- ══ 1. OXYGEN DEVICES ══ -->
+    <section class="section" id="o2devices">
+      <div class="sec-label">Section 01 · Oxygen Delivery Devices</div>
+      <div class="sec-title">氧氣給予裝置分類</div>
+
+      <div class="device-grid">
+        <!-- Nasal Cannula -->
+        <div class="dev-card">
+          <div class="dev-header">
+            <div class="dev-icon" style="background:rgba(0,229,204,.1);">👃</div>
+            <div>
+              <div class="dev-name">鼻導管</div>
+              <div class="dev-en">Nasal Cannula（NC）</div>
+            </div>
+          </div>
+          <div class="dev-body">
+            <div class="dev-specs">
+              <div class="spec-item">
+                <div class="spec-lbl">流量範圍</div>
+                <div class="spec-val" style="color:var(--o2-cyan)">1–6 L/min</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-lbl">FiO₂ 估算</div>
+                <div class="spec-val" style="color:var(--o2-cyan)">24–44%</div>
+              </div>
+            </div>
+            <div class="fio2-bar-wrap">
+              <div class="fio2-lbl"><span>FiO₂ 範圍</span><span>≈ 24–44%</span></div>
+              <div class="fio2-track"><div class="fio2-fill" style="width:44%; background: linear-gradient(90deg, var(--o2-cyan), var(--o2-blue));"></div></div>
+            </div>
+            <ul class="dev-notes">
+              <li>每增加 1 L/min，FiO₂ 約增加 4%（規則估算）</li>
+              <li>舒適度佳，可進食說話</li>
+              <li>適用：輕度低氧、急症初始給氧、長期氧療（LTOT）</li>
+              <li>缺點：高流量時不耐受（鼻腔乾燥）、FiO₂ 不精確</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Simple Face Mask -->
+        <div class="dev-card">
+          <div class="dev-header">
+            <div class="dev-icon" style="background:rgba(59,158,255,.1);">😷</div>
+            <div>
+              <div class="dev-name">簡易氧氣面罩</div>
+              <div class="dev-en">Simple Face Mask（SFM）</div>
+            </div>
+          </div>
+          <div class="dev-body">
+            <div class="dev-specs">
+              <div class="spec-item">
+                <div class="spec-lbl">流量範圍</div>
+                <div class="spec-val" style="color:var(--o2-blue)">5–10 L/min</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-lbl">FiO₂ 估算</div>
+                <div class="spec-val" style="color:var(--o2-blue)">35–55%</div>
+              </div>
+            </div>
+            <div class="fio2-bar-wrap">
+              <div class="fio2-lbl"><span>FiO₂ 範圍</span><span>≈ 35–55%</span></div>
+              <div class="fio2-track"><div class="fio2-fill" style="width:55%; background: linear-gradient(90deg, var(--o2-blue), #5b8cff);"></div></div>
+            </div>
+            <ul class="dev-notes">
+              <li>最低 5 L/min，以防止 CO₂ 蓄積（排出呼出氣）</li>
+              <li>FiO₂ 受病患呼吸模式影響大（不精確）</li>
+              <li>適用：中度低氧、術後復甦、急救場景</li>
+              <li>缺點：溝通困難、餐時需移除</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Venturi Mask -->
+        <div class="dev-card">
+          <div class="dev-header">
+            <div class="dev-icon" style="background:rgba(45,212,160,.1);">🎭</div>
+            <div>
+              <div class="dev-name">文氏面罩</div>
+              <div class="dev-en">Venturi Mask（VM）</div>
+            </div>
+          </div>
+          <div class="dev-body">
+            <div class="dev-specs">
+              <div class="spec-item">
+                <div class="spec-lbl">FiO₂ 精確度</div>
+                <div class="spec-val" style="color:var(--o2-green)">★★★★★</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-lbl">可調 FiO₂</div>
+                <div class="spec-val" style="color:var(--o2-green)">24–60%</div>
+              </div>
+            </div>
+            <table style="width:100%; font-size:12px; border-collapse:collapse; margin:10px 0;">
+              <tr style="color:var(--text3);">
+                <th style="text-align:left; padding:4px 6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:400;">顏色</th>
+                <th style="padding:4px 6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:400;">FiO₂</th>
+                <th style="padding:4px 6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:400;">流量</th>
+              </tr>
+              <tr style="border-top:1px solid var(--border);"><td style="padding:4px 6px; color:var(--text);">🔵 藍色</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">24%</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">2 L/min</td></tr>
+              <tr style="border-top:1px solid var(--border);"><td style="padding:4px 6px; color:var(--text);">⚪ 白色</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">28%</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">4 L/min</td></tr>
+              <tr style="border-top:1px solid var(--border);"><td style="padding:4px 6px; color:var(--text);">🟡 黃色</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">35%</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">8 L/min</td></tr>
+              <tr style="border-top:1px solid var(--border);"><td style="padding:4px 6px; color:var(--text);">🔴 紅色</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">40%</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">8 L/min</td></tr>
+              <tr style="border-top:1px solid var(--border);"><td style="padding:4px 6px; color:var(--text);">🟢 綠色</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">60%</td><td style="padding:4px 6px; text-align:center; color:var(--text2);">15 L/min</td></tr>
+            </table>
+            <ul class="dev-notes">
+              <li>利用 Bernoulli 效應混合空氣，FiO₂ 恆定精確</li>
+              <li><strong>COPD 首選</strong>：精確控制 FiO₂，防止 CO₂ 滯留惡化</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Non-Rebreather Mask -->
+        <div class="dev-card">
+          <div class="dev-header">
+            <div class="dev-icon" style="background:rgba(255,76,106,.1);">🔴</div>
+            <div>
+              <div class="dev-name">非再吸入面罩</div>
+              <div class="dev-en">Non-Rebreather Mask（NRM）</div>
+            </div>
+          </div>
+          <div class="dev-body">
+            <div class="dev-specs">
+              <div class="spec-item">
+                <div class="spec-lbl">流量範圍</div>
+                <div class="spec-val" style="color:var(--o2-red)">10–15 L/min</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-lbl">FiO₂ 估算</div>
+                <div class="spec-val" style="color:var(--o2-red)">60–90%+</div>
+              </div>
+            </div>
+            <div class="fio2-bar-wrap">
+              <div class="fio2-lbl"><span>FiO₂ 範圍</span><span>≈ 60–90%+</span></div>
+              <div class="fio2-track"><div class="fio2-fill" style="width:90%; background: linear-gradient(90deg, var(--o2-amber), var(--o2-red));"></div></div>
+            </div>
+            <ul class="dev-notes">
+              <li>儲氣袋（reservoir bag）需保持充盈（不癟陷）</li>
+              <li>單向活瓣防止呼出氣再吸入</li>
+              <li>適用：嚴重低氧血症、CO 中毒、緊急救援</li>
+              <li>缺點：不適合 COPD、FiO₂ 仍受漏氣影響</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 2. SpO₂ TARGETS ══ -->
+    <section class="section" id="targets">
+      <div class="sec-label">Section 02 · Oxygenation Targets</div>
+      <div class="sec-title">SpO₂ / PaO₂ 目標值設定</div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:14px; margin-bottom:16px;">
+        <div class="spo2-banner">
+          <div class="spo2-big" style="color:var(--o2-green);">94–98%</div>
+          <div class="spo2-detail">
+            <h4>一般成人目標（非 COPD）</h4>
+            <p>大多數急症患者的標準氧飽和度目標。過高氧氣暴露（hyperoxia）可能增加死亡率。</p>
+          </div>
+        </div>
+        <div class="spo2-banner">
+          <div class="spo2-big" style="color:var(--o2-amber);">88–92%</div>
+          <div class="spo2-detail">
+            <h4>COPD / 慢性高碳酸血症患者</h4>
+            <p>避免解除缺氧驅動（Hypoxic Drive）→ CO₂ 滯留惡化。Venturi 24–28% 精確控制。</p>
+          </div>
+        </div>
+        <div class="spo2-banner">
+          <div class="spo2-big" style="color:var(--o2-blue);">≥ 95%</div>
+          <div class="spo2-detail">
+            <h4>心肌梗塞 / 卒中（無低氧時）</h4>
+            <p>若 SpO₂ ≥ 94%，不建議常規補氧（可能增加心肌損傷）。</p>
+          </div>
+        </div>
+        <div class="spo2-banner">
+          <div class="spo2-big" style="color:var(--o2-red);">≥ 100%</div>
+          <div class="spo2-detail">
+            <h4>CO 中毒</h4>
+            <p>給予 100% 純氧（NRM 15 L/min），加速 COHb → Hb 轉換（t½ 從 5h → 60–90 min）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-warn">⚠️ <strong>高氧血症（Hyperoxia）風險</strong>：PaO₂ &gt; 300 mmHg 或 SpO₂ 持續 100% 可能增加 ICU 患者死亡率。以最低有效 FiO₂ 達到目標 SpO₂ 即可，避免「越高越好」的錯誤觀念。</div>
+      <div class="alert alert-info">💡 PaO₂ 目標：一般 60–100 mmHg（P/F ratio &gt; 300 正常）；ARDS：依病情可接受 55–80 mmHg（允許性低氧策略）。</div>
+    </section>
+
+    <!-- ══ 3. HFNC ══ -->
+    <section class="section" id="hfnc">
+      <div class="sec-label">Section 03 · High-Flow Nasal Cannula</div>
+      <div class="sec-title">高流量鼻導管（HFNC）</div>
+
+      <div class="param-grid">
+        <div class="param-card">
+          <div class="param-name">Flow Rate（流量）</div>
+          <div class="param-value" style="color:var(--o2-cyan);">20–60 <span class="param-unit">L/min</span></div>
+          <div class="param-desc">起始通常設定 30–40 L/min；嚴重低氧可從 50–60 L/min 開始。流量越高，PEEP 效果越強（約 1 cmH₂O / 10 L/min）。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">FiO₂（吸入氧濃度）</div>
+          <div class="param-value" style="color:var(--o2-blue);">21–100 <span class="param-unit">%</span></div>
+          <div class="param-desc">可精確設定（不同於低流量裝置）。依 SpO₂ 目標調整，建議從 100% 開始，快速降至能維持目標 SpO₂ 的最低值。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">溫濕化（Temperature）</div>
+          <div class="param-value" style="color:var(--o2-green);">37 <span class="param-unit">°C</span></div>
+          <div class="param-desc">全溫濕化（37°C, 44 mg H₂O/L）減少氣道損傷、增加耐受性、促進黏液清除。這是 HFNC 相對傳統面罩的重要優勢。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">ROX Index 監測</div>
+          <div class="param-value" style="color:var(--o2-amber);">≥ 4.88 <span class="param-unit">（2h後）</span></div>
+          <div class="param-desc">ROX = (SpO₂/FiO₂) ÷ RR。使用 HFNC 2 小時後 ROX ≥ 4.88 預測插管需求低；ROX &lt; 3.85 提示 HFNC 失敗高風險，應考慮插管。</div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Syne',sans-serif; font-size:15px; margin:18px 0 10px; color:var(--text);">HFNC 生理效益機轉</h3>
+      <div class="flow-row">
+        <div class="flow-box">高流量<br>氣體沖洗<br>解剖死腔</div>
+        <div class="flow-arrow">+</div>
+        <div class="flow-box">流量 > 吸氣<br>峰值流速<br>→ FiO₂ 精確</div>
+        <div class="flow-arrow">+</div>
+        <div class="flow-box">氣道正壓<br>~1 cmH₂O<br>per 10 L/min</div>
+        <div class="flow-arrow">+</div>
+        <div class="flow-box">37°C 全溫<br>濕化氣體</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box highlight">改善氧合<br>減少呼吸功<br>增加舒適度</div>
+      </div>
+
+      <div class="alert alert-ok">✅ ERS 2022 指引建議：在低氧性急性呼吸衰竭（ARF）中，HFNC 優於傳統氧療（COT）作為一線治療，且在低風險拔管失敗患者中也優於 NIV。</div>
+      <div class="alert alert-warn">⚠️ COPD 高碳酸血症患者：優先使用 NIV（BiPAP），HFNC 可在 NIV 休息期間使用（ERS 建議 NIV over HFNC for hypercapnic ARF）。</div>
+    </section>
+
+    <!-- ══ 4. NIV ══ -->
+    <section class="section" id="niv">
+      <div class="sec-label">Section 04 · Non-Invasive Ventilation</div>
+      <div class="sec-title">非侵入性呼吸支持（NIV）— CPAP / BiPAP</div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap:16px; margin-bottom:18px;">
+        <!-- CPAP -->
+        <div class="dev-card">
+          <div class="dev-header">
+            <div class="dev-icon" style="background:rgba(167,139,250,.1);">🔄</div>
+            <div>
+              <div class="dev-name">CPAP</div>
+              <div class="dev-en">Continuous Positive Airway Pressure</div>
+            </div>
+          </div>
+          <div class="dev-body">
+            <div class="dev-specs">
+              <div class="spec-item">
+                <div class="spec-lbl">CPAP 壓力</div>
+                <div class="spec-val" style="color:var(--o2-purple)">5–15 cmH₂O</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-lbl">設定起點</div>
+                <div class="spec-val" style="color:var(--o2-purple)">5–8 cmH₂O</div>
+              </div>
+            </div>
+            <h4 style="font-size:12.5px; color:var(--text); margin:8px 0 4px;">機轉</h4>
+            <div class="flow-row" style="margin:6px 0;">
+              <div class="flow-box" style="font-size:11.5px;">持續正壓<br>吸/呼期皆有</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-box" style="font-size:11.5px;">EELV ↑<br>肺泡塌陷 ↓</div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-box" style="font-size:11.5px;">V/Q改善<br>氧合 ↑</div>
+            </div>
+            <ul class="dev-notes" style="margin-top:8px;">
+              <li><strong>心因性肺水腫（CPE）首選</strong>：降低左心後負荷（afterload）+ 改善氧合</li>
+              <li>OSA（睡眠呼吸中止症）長期治療</li>
+              <li>不能主動吹氣、清除 CO₂（無壓力支持）</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- BiPAP -->
+        <div class="dev-card">
+          <div class="dev-header">
+            <div class="dev-icon" style="background:rgba(59,158,255,.1);">⬆️</div>
+            <div>
+              <div class="dev-name">BiPAP / NIV</div>
+              <div class="dev-en">Bilevel Positive Airway Pressure</div>
+            </div>
+          </div>
+          <div class="dev-body">
+            <div class="dev-specs">
+              <div class="spec-item">
+                <div class="spec-lbl">IPAP（吸氣壓）</div>
+                <div class="spec-val" style="color:var(--o2-blue)">10–20 cmH₂O</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-lbl">EPAP（呼氣壓）</div>
+                <div class="spec-val" style="color:var(--o2-blue)">4–8 cmH₂O</div>
+              </div>
+            </div>
+            <div style="background:var(--s2); border-radius:6px; padding:10px 12px; margin:10px 0; font-size:12.5px;">
+              <strong style="color:var(--text);">壓力支持 = IPAP − EPAP</strong>
+              <p style="color:var(--text2); margin-top:3px;">差值 4–10 cmH₂O 提供呼吸肌卸載（muscle unloading）+ CO₂ 清除</p>
+            </div>
+            <ul class="dev-notes">
+              <li><strong>AECOPD 合併高碳酸血症（pH &lt; 7.35）：強力推薦</strong>，可降低插管率及死亡率</li>
+              <li>起始：IPAP 10–12 / EPAP 4–5 cmH₂O，依耐受性及血氣逐步調整</li>
+              <li>IPAP 可逐步增至 20–25 cmH₂O（上限受口罩漏氣限制）</li>
+              <li>左心衰竭：CPAP 或 BiPAP 均有效</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Syne',sans-serif; font-size:15px; margin:16px 0 10px; color:var(--text);">NIV 啟動 / 調整 / 脫機流程（Farmer et al., 2024）</h3>
+      <div class="flow-row">
+        <div class="flow-box">評估適應症<br>pH &lt; 7.35<br>PaCO₂ ↑↑</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">啟動 BiPAP<br>IPAP 10–12<br>EPAP 4–5</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">1–2h 監測<br>ABG / HR / RR<br>工作量</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">療效？<br>pH ↑ PaCO₂ ↓<br>RR ↓</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box highlight">逐步 IPAP ↑<br>或 wean EPAP<br>→ 脫機嘗試</div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <h4 style="font-size:13.5px; font-weight:700; margin-bottom:8px; color:var(--text);">NIV 禁忌症（需直接插管）</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px;">
+          <div class="alert alert-crit" style="margin:0;">🚫 意識喪失 / GCS ≤ 8</div>
+          <div class="alert alert-crit" style="margin:0;">🚫 無法保護氣道（誤吸高風險）</div>
+          <div class="alert alert-crit" style="margin:0;">🚫 血行動力學不穩（需即刻插管）</div>
+          <div class="alert alert-crit" style="margin:0;">🚫 大量分泌物清除困難</div>
+          <div class="alert alert-crit" style="margin:0;">🚫 近期食道或臉部手術</div>
+          <div class="alert alert-crit" style="margin:0;">🚫 嚴重上消化道出血</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 5. VENTILATOR PARAMS ══ -->
+    <section class="section" id="vent">
+      <div class="sec-label">Section 05 · Mechanical Ventilation</div>
+      <div class="sec-title">侵入性機械通氣參數設定</div>
+
+      <!-- Mode Tabs -->
+      <div class="vent-mode-tabs">
+        <button class="vmt-btn active" onclick="switchVent(this,'vc')">VC（容積控制）</button>
+        <button class="vmt-btn" onclick="switchVent(this,'pc')">PC（壓力控制）</button>
+        <button class="vmt-btn" onclick="switchVent(this,'ps')">PS（壓力支持）</button>
+        <button class="vmt-btn" onclick="switchVent(this,'simv')">SIMV</button>
+      </div>
+
+      <!-- VC Panel -->
+      <div class="vent-panel active" id="vc">
+        <div class="alert alert-info" style="margin-bottom:16px;">📋 <strong>VC-AC（Volume Control - Assist Control）</strong>：呼吸機提供設定潮氣量，病患可觸發額外呼吸（均接受完整 TV）。ICU 最常用模式。</div>
+        <div class="param-grid">
+          <div class="param-card">
+            <div class="param-name">Tidal Volume（潮氣量）</div>
+            <div class="param-value" style="color:var(--o2-cyan);">6–8 <span class="param-unit">mL/kg IBW</span></div>
+            <div class="param-desc">依理想體重（IBW）計算：男性 IBW = 50 + 0.91×(身高cm−152.4)；女性 IBW = 45.5 + 0.91×(身高cm−152.4)。</div>
+            <div class="param-warn" style="background:rgba(255,76,106,.07); color:var(--o2-red);">⚠️ ARDS：強制 4–6 mL/kg IBW（ARDSnet 肺保護策略）</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Respiratory Rate（呼吸頻率）</div>
+            <div class="param-value" style="color:var(--o2-blue);">12–20 <span class="param-unit">次/分</span></div>
+            <div class="param-desc">調整達到目標 PaCO₂（35–45 mmHg），ARDS 可能需較高 RR（20–35）彌補低 TV。注意 air trapping（內生性 PEEP）。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">FiO₂（吸入氧濃度）</div>
+            <div class="param-value" style="color:var(--o2-green);">0.21–1.0 <span class="param-unit">（21–100%）</span></div>
+            <div class="param-desc">起始 100%，快速降至維持 SpO₂ 88–95% 的最低值。避免長時間 FiO₂ &gt; 60%（氧中毒風險）。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">PEEP（呼氣末正壓）</div>
+            <div class="param-value" style="color:var(--o2-amber);">5–20 <span class="param-unit">cmH₂O</span></div>
+            <div class="param-desc">一般起始 5 cmH₂O；ARDS 依 ARDSnet FiO₂/PEEP 表格調整（通常 8–18）。過高 PEEP 可能影響靜脈回流 → 低血壓。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">I:E Ratio（吸呼比）</div>
+            <div class="param-value" style="color:var(--o2-purple);">1:2 <span class="param-unit">（標準）</span></div>
+            <div class="param-desc">正常為 1:2；COPD 患者延長呼氣（1:3~1:4）防止 air trapping；ARDS 逆轉比（IRV 1:1~2:1）可改善氧合，但需注意血壓。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Plateau Pressure（平台壓）</div>
+            <div class="param-value" style="color:var(--o2-red);">&lt; 30 <span class="param-unit">cmH₂O</span></div>
+            <div class="param-desc">反映肺順應性，代表氣泡壓（非氣道阻力）。Pplat &gt; 30 → 降低 TV 或 PEEP，ARDS 目標 ≤ 28 cmH₂O。</div>
+            <div class="param-warn" style="background:rgba(255,76,106,.07); color:var(--o2-red);">🚨 Pplat &gt; 30 → 肺損傷（VILI）風險</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Driving Pressure（驅動壓）</div>
+            <div class="param-value" style="color:var(--o2-red);">&lt; 15 <span class="param-unit">cmH₂O</span></div>
+            <div class="param-desc">ΔP = Pplat − PEEP。與 ARDS 死亡率高度相關。ΔP 每增加 1 cmH₂O，死亡率上升 ~6%。目標 ≤ 13–15 cmH₂O。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Peak Pressure（峰值壓）</div>
+            <div class="param-value" style="color:var(--o2-amber);">&lt; 40 <span class="param-unit">cmH₂O</span></div>
+            <div class="param-desc">反映氣道阻力（Ppeak − Pplat = 阻力壓差）。急增 → 管路阻塞/痰栓；若 Pplat 正常但 Ppeak 高 → 氣道阻力問題。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PC Panel -->
+      <div class="vent-panel" id="pc">
+        <div class="alert alert-info" style="margin-bottom:16px;">📋 <strong>PC-AC（Pressure Control - Assist Control）</strong>：設定吸氣壓力，潮氣量依肺順應性而變。優點：固定 Pplat；缺點：TV 不固定（需監測）。</div>
+        <div class="param-grid">
+          <div class="param-card">
+            <div class="param-name">Inspiratory Pressure（吸氣壓）</div>
+            <div class="param-value" style="color:var(--o2-cyan);">10–25 <span class="param-unit">cmH₂O above PEEP</span></div>
+            <div class="param-desc">調整達目標 TV（6–8 mL/kg IBW）。PC 以上 PEEP 計算，故實際氣道壓 = PC + PEEP。順應性下降時需增加 PC。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Rate / PEEP / FiO₂</div>
+            <div class="param-value" style="color:var(--o2-blue);">同 VC</div>
+            <div class="param-desc">呼吸頻率、PEEP、FiO₂ 設定原則與 VC 模式相同。重點是監測實際送出的 TV（須警戒過大 TV 的 Volutrauma）。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Rise Time（上升時間）</div>
+            <div class="param-value" style="color:var(--o2-green);">0.05–0.2 <span class="param-unit">秒</span></div>
+            <div class="param-desc">壓力達到設定值的速度。太快 → flow starvation / 不舒適；太慢 → 吸氣延遲。依病患吸氣努力度調整。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Ti（吸氣時間）</div>
+            <div class="param-value" style="color:var(--o2-amber);">0.8–1.2 <span class="param-unit">秒</span></div>
+            <div class="param-desc">PC 模式需設定吸氣時間（固定時間結束吸氣）。不足 → 氣體分布不均；太長 → air trapping（尤其 COPD）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PS Panel -->
+      <div class="vent-panel" id="ps">
+        <div class="alert alert-ok" style="margin-bottom:16px;">✅ <strong>PSV（Pressure Support Ventilation）</strong>：病患觸發每次呼吸，呼吸機提供固定壓力支持。用於脫機（weaning）過渡期，保留呼吸肌活性。</div>
+        <div class="param-grid">
+          <div class="param-card">
+            <div class="param-name">Pressure Support（壓力支持）</div>
+            <div class="param-value" style="color:var(--o2-green);">5–20 <span class="param-unit">cmH₂O</span></div>
+            <div class="param-desc">逐步降低 PS（每次降 2–4 cmH₂O）進行 weaning。PS 5–8 cmH₂O + PEEP 5 cmH₂O 為拔管試驗（SBT）標準設定。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">備份頻率（Backup Rate）</div>
+            <div class="param-value" style="color:var(--o2-blue);">10–12 <span class="param-unit">次/分</span></div>
+            <div class="param-desc">若病患呼吸暫停超過設定時間，呼吸機以備份頻率接管。防止窒息（apnea）。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">PEEP / FiO₂</div>
+            <div class="param-value" style="color:var(--o2-cyan);">5 / &lt;50% <span class="param-unit">（SBT 目標）</span></div>
+            <div class="param-desc">自主呼吸試驗（SBT）：PS 5–8，PEEP 5，FiO₂ ≤ 50%，持續 30–120 分鐘耐受 → 考慮拔管。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">Expiratory Trigger（呼氣觸發）</div>
+            <div class="param-value" style="color:var(--o2-amber);">25% <span class="param-unit">of peak flow</span></div>
+            <div class="param-desc">吸氣流量降至峰值的 25% 時切換至呼氣。COPD 患者可調低（如 45%）縮短吸氣時間、減少 auto-PEEP。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMV Panel -->
+      <div class="vent-panel" id="simv">
+        <div class="alert alert-warn" style="margin-bottom:16px;">⚠️ <strong>SIMV（Synchronized Intermittent Mandatory Ventilation）</strong>：強制呼吸與自主呼吸混合。現代指引不建議以 SIMV 作為主要 weaning 方式（比 PSV 或每日 SBT 延長脫機時間）。</div>
+        <div class="param-grid">
+          <div class="param-card">
+            <div class="param-name">強制呼吸頻率</div>
+            <div class="param-value" style="color:var(--o2-amber);">4–12 <span class="param-unit">次/分</span></div>
+            <div class="param-desc">逐步降低強制頻率（weaning）。強制呼吸與自主呼吸同步，避免對抗（Stacking）。</div>
+          </div>
+          <div class="param-card">
+            <div class="param-name">TV + PS 壓力支持</div>
+            <div class="param-value" style="color:var(--o2-blue);">6–8 mL/kg <span class="param-unit">+ PS 5–10</span></div>
+            <div class="param-desc">強制呼吸維持 TV 6–8 mL/kg；自主呼吸可加 PS 5–10 cmH₂O 減少呼吸功。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 6. ARDS ══ -->
+    <section class="section" id="ards">
+      <div class="sec-label">Section 06 · ARDS Lung-Protective Strategy</div>
+      <div class="sec-title">ARDS 肺保護策略（Berlin 2012 分類）</div>
+
+      <table class="ards-table">
+        <thead>
+          <tr>
+            <th>ARDS 嚴重度</th>
+            <th>P/F Ratio（PaO₂/FiO₂）</th>
+            <th>PEEP 要求</th>
+            <th>死亡率</th>
+            <th>附加策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--o2-amber);">輕度（Mild）</td>
+            <td>200–300 mmHg</td>
+            <td>≥ 5 cmH₂O</td>
+            <td>~27%</td>
+            <td>低 TV（6 mL/kg）、PEEP 5–10</td>
+          </tr>
+          <tr>
+            <td style="color:var(--o2-amber);">中度（Moderate）</td>
+            <td>100–200 mmHg</td>
+            <td>≥ 5 cmH₂O</td>
+            <td>~32%</td>
+            <td>PEEP 10–15、考慮俯臥位</td>
+          </tr>
+          <tr>
+            <td style="color:var(--o2-red);">重度（Severe）</td>
+            <td>&lt; 100 mmHg</td>
+            <td>≥ 5 cmH₂O</td>
+            <td>~45%</td>
+            <td>PEEP ≥ 15、俯臥位 16h/day、NMBA、ECMO</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-family:'Syne',sans-serif; font-size:15px; margin:18px 0 10px; color:var(--text);">ARDSNet 低潮氣量參數目標</h3>
+      <div class="param-grid">
+        <div class="param-card">
+          <div class="param-name">Tidal Volume</div>
+          <div class="param-value" style="color:var(--o2-cyan);">4–6 <span class="param-unit">mL/kg IBW</span></div>
+          <div class="param-desc">ARDSnet 試驗（N Engl J Med 2000）：6 mL/kg 比 12 mL/kg 降低死亡率 22%。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">Plateau Pressure</div>
+          <div class="param-value" style="color:var(--o2-red);">≤ 30 <span class="param-unit">cmH₂O</span></div>
+          <div class="param-desc">若 Pplat &gt; 30，降低 TV（最低可至 4 mL/kg IBW）。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">Driving Pressure</div>
+          <div class="param-value" style="color:var(--o2-red);">≤ 15 <span class="param-unit">cmH₂O</span></div>
+          <div class="param-desc">ΔP 為目前最強的 ARDS 死亡率預測因子（優於 TV 或 PEEP 單獨）。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">SpO₂ / PaO₂ 目標</div>
+          <div class="param-value" style="color:var(--o2-green);">88–95% <span class="param-unit">/ 55–80 mmHg</span></div>
+          <div class="param-desc">允許性低氧（Permissive Hypoxemia）策略以減少高 FiO₂ 和高 PEEP 的損傷。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">俯臥位（Prone）</div>
+          <div class="param-value" style="color:var(--o2-purple);">≥ 16 <span class="param-unit">小時/天</span></div>
+          <div class="param-desc">P/F &lt; 150：俯臥位可降低死亡率（PROSEVA 試驗 RR 0.39）。改善背側肺泡通氣。</div>
+        </div>
+        <div class="param-card">
+          <div class="param-name">ECMO 轉介時機</div>
+          <div class="param-value" style="color:var(--o2-red);">P/F <span class="param-unit">&lt; 80 mmHg</span></div>
+          <div class="param-desc">最佳肺保護策略（低 TV、高 PEEP、俯臥位）無效，P/F &lt; 80 持續 6h → VV-ECMO 轉介。</div>
+        </div>
+      </div>
+
+      <div class="alert alert-info">💡 Mechanical Power（機械功）= 0.098 × RR × TV × (Ppeak − PEEP/2)。機械功 &gt; 17 J/min 與 ARDS 死亡率顯著相關；監控機械功是新興的肺損傷指標。</div>
+    </section>
+
+    <!-- ══ 7. COMPARE ══ -->
+    <section class="section" id="compare">
+      <div class="sec-label">Section 07 · Quick Comparison</div>
+      <div class="sec-title">呼吸支持方式快速比較矩陣</div>
+
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>方式</th>
+              <th>FiO₂ 可控性</th>
+              <th>PEEP 效果</th>
+              <th>CO₂ 清除</th>
+              <th>侵入性</th>
+              <th>主要適應症</th>
+              <th>禁忌 / 限制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>鼻導管 NC</td>
+              <td><span class="tag-s chip-c">低 ★☆☆☆☆</span></td>
+              <td>無</td>
+              <td>無</td>
+              <td>無</td>
+              <td>輕度低氧、LTOT、一般病房</td>
+              <td>高流量不耐受、FiO₂ 不精確</td>
+            </tr>
+            <tr>
+              <td>文氏面罩 VM</td>
+              <td><span class="tag-s chip-g">高 ★★★★★</span></td>
+              <td>無</td>
+              <td>無</td>
+              <td>無</td>
+              <td>COPD（精確 FiO₂ 控制）</td>
+              <td>進食需取下</td>
+            </tr>
+            <tr>
+              <td>NRM 面罩</td>
+              <td><span class="tag-s chip-a">中 ★★★☆☆</span></td>
+              <td>無</td>
+              <td>無</td>
+              <td>無</td>
+              <td>嚴重低氧急救、CO 中毒</td>
+              <td>不適合 COPD、漏氣影響 FiO₂</td>
+            </tr>
+            <tr>
+              <td>HFNC</td>
+              <td><span class="tag-s chip-g">高 ★★★★★</span></td>
+              <td><span class="tag-s chip-c">低（~1 cmH₂O/10L）</span></td>
+              <td>死腔沖洗</td>
+              <td>無</td>
+              <td>低氧性 ARF 一線、拔管後支持、免疫低下</td>
+              <td>COPD 高碳酸→ NIV 優先</td>
+            </tr>
+            <tr>
+              <td>CPAP</td>
+              <td><span class="tag-s chip-g">高</span></td>
+              <td><span class="tag-s chip-a">中（5–15 cmH₂O）</span></td>
+              <td>無額外支持</td>
+              <td>最小（面罩）</td>
+              <td>心因性肺水腫、OSA、低氧 ARF</td>
+              <td>無法清除 CO₂ 蓄積</td>
+            </tr>
+            <tr>
+              <td>BiPAP / NIV</td>
+              <td><span class="tag-s chip-g">高</span></td>
+              <td><span class="tag-s chip-a">中（EPAP）</span></td>
+              <td><span class="tag-s chip-g">強（PS = IPAP−EPAP）</span></td>
+              <td>最小（面罩）</td>
+              <td>AECOPD + 高碳酸（強力推薦）、CPE、脫機支持</td>
+              <td>意識差、誤吸高風險、漏氣大</td>
+            </tr>
+            <tr>
+              <td>MV（VC/PC）</td>
+              <td><span class="tag-s chip-g">完全精確</span></td>
+              <td><span class="tag-s chip-g">完整（PEEP 5–20）</span></td>
+              <td><span class="tag-s chip-g">完整控制</span></td>
+              <td>侵入性（ETT）</td>
+              <td>ARF 需完全呼吸支持、ARDS、手術麻醉、昏迷</td>
+              <td>VAP 風險、VILI、需鎮靜</td>
+            </tr>
+            <tr>
+              <td>VV-ECMO</td>
+              <td><span class="tag-s chip-g">體外氧合</span></td>
+              <td>體外（肺得以休息）</td>
+              <td><span class="tag-s chip-g">完整（膜外排 CO₂）</span></td>
+              <td>高侵入性</td>
+              <td>嚴重 ARDS（P/F &lt; 80）、MV 無效</td>
+              <td>大出血風險、設備需求高</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div><!-- /content-col -->
+</main>
+
+<!-- REFERENCES -->
+<div class="ref-section" id="references">
+  <div class="ref-hdr">📚 參考文獻（Based on articles retrieved from PubMed · ERS / ESICM Guidelines）</div>
+  <ol class="ref-list">
+    <li class="ref-item">
+      <span class="ref-num">[1]</span>
+      <div>Mukherjee D, Mukherjee R. High-Flow Nasal Cannula Oxygen Therapy in the Management of Respiratory Failure: A Review. <em>Cureus.</em> 2023;15(12):e50738. PMID: 38111819 · <a href="https://doi.org/10.7759/cureus.50738" target="_blank">doi:10.7759/cureus.50738</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[2]</span>
+      <div>Oczkowski S, Ergan B, Bos L, et al. ERS clinical practice guidelines: high-flow nasal cannula in acute respiratory failure. <em>Eur Respir J.</em> 2022;59(4). PMID: 34649974 · <a href="https://doi.org/10.1183/13993003.01574-2021" target="_blank">doi:10.1183/13993003.01574-2021</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[3]</span>
+      <div>Farmer MJS, Callahan CD, Hughes AM, et al. Applying Noninvasive Ventilation in Treatment of Acute Exacerbation of COPD Using Evidence-Based Interprofessional Clinical Practice. <em>Chest.</em> 2024;165(6):1469–1480. PMID: 38417700 · <a href="https://doi.org/10.1016/j.chest.2024.02.040" target="_blank">doi:10.1016/j.chest.2024.02.040</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[4]</span>
+      <div>Rezoagli E, Nova A, Carteaux G, et al. A clinical guide to non-invasive respiratory support in acute respiratory failure: ventilation settings, technical optimization and clinical indications. <em>Crit Care.</em> 2025;29(1):496. PMID: 41254751 · <a href="https://doi.org/10.1186/s13054-025-05730-y" target="_blank">doi:10.1186/s13054-025-05730-y</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[5]</span>
+      <div>Yıldırım F, Karaman İ, Kaya A. Current situation in ARDS in the light of recent studies: Classification, epidemiology and pharmacotherapeutics. <em>Tuberk Toraks.</em> 2021;69(4):535–546. PMID: 34957747 · <a href="https://doi.org/10.5578/tt.20219611" target="_blank">doi:10.5578/tt.20219611</a></div>
+    </li>
+    <li class="ref-item">
+      <span class="ref-num">[6]</span>
+      <div>Combes A, Schmidt M, Hodgson CL, et al. Extracorporeal life support for adults with acute respiratory distress syndrome. <em>Intensive Care Med.</em> 2020;46(12):2464–2476. PMID: 33140180 · <a href="https://doi.org/10.1007/s00134-020-06290-1" target="_blank">doi:10.1007/s00134-020-06290-1</a></div>
+    </li>
+  </ol>
+</div>
+
+<footer>
+  <span>⚕ 氧氣療法 · 呼吸支持 · 呼吸機參數 · PubMed Evidence-Based · 2025</span>
+  <span>僅供臨床教育參考，實際決策請依最新指引及個別病情判斷</span>
+</footer>
+
+<script>
+function switchVent(btn, panelId) {
+  document.querySelectorAll('.vmt-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.vent-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
